@@ -238,7 +238,7 @@ bound obtained by linear programming has a certificate that can be checked in ex
 </table>
 <h2>References</h2>
 <ol>{refs}</ol>
-<p style="font-size:13px">Maintained by <a href="https://benjaminsambale.github.io/">Benjamin Sambale</a>. Generated {datetime.date.today().isoformat()}.</p>'''
+<p style="font-size:13px">Maintained by <a href="https://sambale.be/">Benjamin Sambale</a>. Generated {datetime.date.today().isoformat()}.</p>'''
     open('docs/index.html', 'w').write(page('Bounds on linear codes', body, 'home'))
 
 if __name__ == '__main__':

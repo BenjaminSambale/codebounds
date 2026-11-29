@@ -1,6 +1,6 @@
 # Bounds on the minimum distance of linear codes
 
-Web pages: https://benjaminsambale.github.io/codebounds/
+Web pages: https://sambale.be/codebounds/
 
 A linear $[n,k]_q$ code is a $k$-dimensional subspace $C$ of $\mathbb{F}_q^n$, where $\mathbb{F}_q$ is the field with $q$ elements.
 Its minimum distance $d$ is the smallest Hamming distance between two distinct codewords, that is, the smallest number of coordinates in which two distinct elements of $C$ differ.
