@@ -231,6 +231,7 @@ bounds go back to Brouwer's tables of 2007 without a derivation on the entry pag
 <a href="http://mars39.lomo.jp/opu/griesmer.htm">Maruta's tables</a> give the exact values of \\(n_q(k,d)\\), the smallest \\(n\\) such that an \\([n,k,d]_q\\) code exists, for small \\(k\\).
 Here every upper bound can be traced back through the scripts and data in the <a href="{REPO}">repository</a>, and every
 bound obtained by linear programming has a certificate that can be checked in exact arithmetic.</p>
+<p>All content of these pages was produced by Claude Opus 5.5 (Anthropic).</p>
 <table class="list">
 <tr><th>\\(q\\)</th><th>range</th><th>exact</th><th>open</th><th>upper bound better than codetables.de</th><th>not yet reproduced</th></tr>
 {"".join(rows_overview)}

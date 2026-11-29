@@ -85,6 +85,10 @@ python3 src/verify_all.py 2 results/q2 128 --write
 may produce different certificates. codetables.de is only used to decide which bound the linear program should aim
 for.
 
+## Use of AI
+
+All content of this repository was produced by Claude Opus 5.5 (Anthropic).
+
 ## Corrections
 
 Please report errors, missing results or new bounds as an issue.
