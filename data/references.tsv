@@ -1,0 +1,34 @@
+key	status	authors	title	where	url
+BJ2011	journal	I. Bouyukliev, E. Jacobsson	Results on binary linear codes with minimum distance 8 and 10	IEEE Trans. Inform. Theory 57 (2011), 6089-6093	https://doi.org/10.1109/TIT.2011.2162264
+TTG2011/Feulner2014	journal	C. J. Tjhai, M. Tomlinson, M. Grassl	There is no binary [35,10,13] code	IEEE Trans. Inform. Theory 57 (2011), 6094-6096; see also T. Feulner, Des. Codes Cryptogr. 70 (2014), 127-138	https://doi.org/10.1109/TIT.2010.2100803
+Feulner2014	journal	T. Feulner	Classification and nonexistence results for linear codes with prescribed minimum distances	Des. Codes Cryptogr. 70 (2014), 127-138	https://doi.org/10.1007/s10623-012-9700-8
+BB2020	journal	S. Bouyuklieva, I. Bouyukliev	Classification of linear codes by extending their residuals	ICMS 2020, Lecture Notes in Comput. Sci. 12097, 173-180	https://doi.org/10.1007/978-3-030-52200-1_17
+Kurz2021	journal	S. Kurz	The [46,9,20]_2 code is unique	Adv. Math. Commun. 15 (2021), 415-422	https://doi.org/10.3934/amc.2020074
+TangFan2026preprint	preprint	Z. Tang, X. Fan	There is no binary linear [65,9,29] code	arXiv:2611.24997v1	https://arxiv.org/abs/2611.24997v1
+Kurz2026preprint	preprint	S. Kurz	Optimal self-orthogonal binary linear codes	arXiv:2610.39870v2	https://arxiv.org/abs/2610.39870v2
+Thornburgh2026preprint	preprint	D. Thornburgh	A new upper bound for Sidon sets in F_2^{4k+3}	arXiv:2609.27731v1	https://arxiv.org/abs/2609.27731v1
+Ja	preprint	D. B. Jaffe	Binary linear codes: new results on nonexistence	1996, cited on codetables.de
+BJV	journal	I. Bouyukliev, D. B. Jaffe, V. Vavrek	The smallest length of eight-dimensional binary linear codes with prescribed minimum distance	IEEE Trans. Inform. Theory 46 (2000), 1539-1544
+BGV	journal	I. Bouyukliev, M. Grassl, Z. Varbanov	New bounds for n_4(k,d) and classification of some optimal codes over GF(4)	Discrete Math. 281 (2004), 43-66
+BM	journal	L. D. Baumert, R. J. McEliece	A note on the Griesmer bound	IEEE Trans. Inform. Theory 19 (1973), 134-135
+DHM	journal	S. M. Dodunekov, T. Helleseth, N. Manev, Ø. Ytrehus	New bounds on binary linear codes of dimension eight	IEEE Trans. Inform. Theory 33 (1987), 917-919
+DM	journal	S. M. Dodunekov, N. L. Manev	An improvement of the Griesmer bound for some small minimum distances	Discrete Appl. Math. 12 (1985), 103-114
+DMa	journal	S. M. Dodunekov, N. L. Manev	An improvement of the Griesmer bound for some classes of distances	Problems Inform. Transmission 23 (1987)
+Hel	journal	T. Helleseth	A characterization of codes meeting the Griesmer bound	Inform. and Control 50 (1981), 128-159
+Pel	journal	G. Pellegrino	Sul massimo ordine delle calotte in S_{4,3}	Matematiche 25 (1971), 149-157
+Si	journal	J. Simonis	Binary even [25,15,6] codes do not exist	IEEE Trans. Inform. Theory 33 (1987), 151-153
+vE2	journal	M. van Eupen	Four nonexistence results for ternary linear codes	IEEE Trans. Inform. Theory 41 (1995), 800-805
+vT3	journal	H. C. A. van Tilborg	The smallest length of binary 7-dimensional linear codes with prescribed minimum distance	Discrete Math. 33 (1981), 197-207
+vT4	report	H. C. A. van Tilborg	A proof of the nonexistence of a binary (55,7,26) code	TH-Report 79-WSK-09, Eindhoven, 1979
+YH1	journal	Ø. Ytrehus, T. Helleseth	There is no binary [25,8,10] code	IEEE Trans. Inform. Theory 36 (1990), 695-696
+Gur	thesis	S. Guritman	Restrictions on the weight distribution of linear codes	thesis, TU Delft, 2000
+He	thesis	P. W. Heijnen	Er bestaat geen binaire [33,9,13] code	master thesis, TU Delft, 1993
+MPa	email	S. Marcugini, A. Milani, F. Pambianco	nonexistence results	email 2000-2002, cited on codetables.de
+Bou	preprint	I. Boukliev	Some new bounds on minimum length for quaternary codes of dimension five	preprint, 1994
+BoV	email	I. G. Bouyukliev, Z. G. Varbanov	Some results for linear binary codes with minimum distance 5 and 6	email, 2004, cited on codetables.de
+EB1999	journal	Y. Edel, J. Bierbrauer	41 is the largest size of a cap in PG(4,4)	Des. Codes Cryptogr. 16 (1999), 151-160	https://doi.org/10.1023/A:1008389013117
+HS2001	journal	J. W. P. Hirschfeld, L. Storme	The packing problem in statistics, coding theory and finite projective spaces: update 2001	in: Finite Geometries, Dev. Math. 3, Kluwer, 2001, 201-246 (Table 3.1: arcs in PG(4,8) and PG(4,9), due to Casse, Gulati-Kounias and Segre; Table 4.1: caps in PG(3,q), due to Bose and Qvist)	https://doi.org/10.1007/978-1-4613-0283-4_13
+BT1993	journal	A. E. Brouwer, L. M. G. M. Tolhuizen	A sharpening of the Johnson bound for binary linear codes and the nonexistence of linear codes with Preparata parameters	Des. Codes Cryptogr. 3 (1993), 95-98	https://doi.org/10.1007/BF01388407
+BS2002cr	journal	I. Bouyukliev, J. Simonis	Some new results for optimal ternary linear codes	IEEE Trans. Inform. Theory 48 (2002), 981-985, Theorem 14 (the [23,7,12]_3 code is unique), together with the covering radius computation in src/no_24_8_12_ternary.py	https://doi.org/10.1109/18.992814
+Maruta	web	T. Maruta	Griesmer bound (tables of n_q(k,d))	web page	http://mars39.lomo.jp/opu/griesmer.htm
+Grassl	web	M. Grassl	Bounds on the minimum distance of linear codes and quantum codes	web page	https://codetables.de

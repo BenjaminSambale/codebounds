@@ -1,0 +1,244 @@
+"""Build the web pages in docs/.
+
+Usage: python3 src/build_site.py INDEPDIR   (from the repository root)
+
+Upper bounds: our own (src/independent.py, recomputed here from the facts and LP results found so far).
+Lower bounds: codetables.de for the time being (cache/codetables), marked as such.
+"""
+import os, sys, re, json, glob, html, datetime
+sys.path.insert(0, os.path.dirname(__file__))
+from propagate import closure
+
+FIELDS = {2: 128, 3: 64, 4: 64, 5: 32, 7: 32, 8: 32, 9: 32}
+REPO = 'https://github.com/BenjaminSambale/codebounds'
+CT = 'https://codetables.de/BKLC/BKLC.php?q={q}&n={n}&k={k}'
+
+MATH = re.compile(r'(?<![A-Za-z])(?:\[[^\]]*\]|[A-Za-z])_(?:\{[^}]*\}|\w)(?:\^\{[^}]*\})?(?:\([^()]*\))?|\[\d+(?:,\d+)+\]')
+
+def tex(t):
+    """Plain text of references.tsv to HTML: terms with a subscript ([46,9,20]_2, n_q(k,d), S_{4,3}, F_2^{4k+3})
+    and parameter tuples ([35,10,13]) as KaTeX, with F_q as \\mathbb{F}_q; d-d as en dash."""
+    t = html.escape(t)
+    math = []
+    def cut(m):
+        s = m.group(0)
+        math.append('\\mathbb{F}' + s[1:] if s.startswith('F_') else s)
+        return '\0'
+    t = MATH.sub(cut, t)
+    t = re.sub(r'(\d)-(\d)', r'\1&ndash;\2', t)
+    for m in math:
+        t = t.replace('\0', f'\\({m}\\)', 1)
+    return t
+
+def load_refs():
+    refs = {}
+    rows = [l.rstrip('\n').split('\t') for l in open('data/references.tsv', encoding='utf-8')][1:]
+    for i, r in enumerate(rows, 1):
+        key, status, authors, title, where, url = (r + [''] * 6)[:6]
+        refs[key] = dict(num=i, status=status, authors=authors, title=title, where=where, url=url)
+    return refs
+
+REFS = load_refs()
+UNPUBLISHED = {'email': 'unpublished', 'preprint': 'preprint', 'report': 'technical report', 'thesis': 'thesis', 'web': 'web page'}
+
+def ref_item(r):
+    t = f'<a href="{r["url"]}">{tex(r["title"])}</a>' if r['url'] else tex(r['title'])
+    st = '' if r['status'] == 'journal' or r['status'] in r['where'] else f' ({UNPUBLISHED[r["status"]]})'
+    return f'<li id="ref-{r["num"]}">{html.escape(r["authors"])}, {t}, {tex(r["where"])}{st}.</li>'
+
+def cite(key):
+    r = REFS[key]
+    return f'<a href="index.html#ref-{r["num"]}">[{r["num"]}]</a>'
+
+RULE = {'zero': 'add a zero coordinate to \\([{m},{j}]\\)', 'subcode': 'subcode of \\([{m},{j}]\\)',
+        'shorten': 'shorten to \\([{m},{j}]\\)', 'puncture': 'puncture to \\([{m},{j}]\\)',
+        'parity': 'parity extension to \\([{m},{j}]\\)', 'residual': 'residual code \\([{m},{j}]\\)',
+        'Y1': 'construction \\(Y_1\\) via the dual \\([{m},{j}]\\)'}
+
+def load(fn):
+    T = {}
+    for line in open(fn):
+        a = list(map(int, line.split())); T[(a[1], a[2])] = (a[3], a[4])
+    return T
+
+def iv(l, u):
+    return str(l) if l == u else f'{l}&ndash;{u}'
+
+def dtex(l, u):
+    """KaTeX for l <= d <= u."""
+    return f'\\(d = {l}\\)' if l == u else f'\\({l} \\le d \\le {u}\\)'
+
+def page(title, body, active, script=''):
+    nav = [('index.html', 'Overview', 'home')] + [(f'q{q}.html', f'\\(q={q}\\)', f'q{q}') for q in FIELDS]
+    links = ''.join(f'<a target="_self" href="{h}"{" class=active" if a == active else ""}>{t}</a>' for h, t, a in nav)
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<base target="_blank">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script defer src="katex/katex.min.js"></script>
+<script defer src="katex/auto-render.min.js"></script>
+<script defer src="katex/renderKatex.js"></script>
+</head>
+<body>
+<nav>{links}<a target="_self" href="{REPO}">Source</a></nav>
+<main>
+{body}
+</main>
+{script}
+</body>
+</html>
+'''
+
+def ours(q, indep, nmax):
+    ct = {x: v for x, v in load(f'cache/codetables/q{q}.txt').items() if x[0] <= nmax}
+    facts = []
+    for fn in ('data/facts_literature.txt', 'cache/facts_maruta.txt'):
+        for line in open(fn):
+            f = line.split()
+            if len(f) >= 5 and f[0] == 'N' and int(f[1]) == q:
+                facts.append(('N', int(f[2]), int(f[3]), int(f[4]), f[5] if len(f) > 5 else '-'))
+    done = 1
+    lg = os.path.join(indep, f'q{q}', 'log.txt')
+    if os.path.exists(lg):
+        for line in open(lg):
+            if line.startswith('n='): done = int(line.split()[0][2:])
+    lp = os.path.join(indep, f'q{q}', 'facts_lp.txt')
+    if os.path.exists(lp):
+        for line in open(lp):
+            f = line.split()
+            if int(f[2]) <= done: facts.append(('N', int(f[2]), int(f[3]), int(f[4]), 'LP'))
+    base_L = {x: 1 for x in ct}; base_U = {(n, k): n - k + 1 for (n, k) in ct}
+    _, U, why, _ = closure(q, base_L, base_U, facts)
+    return ct, U, why, done
+
+def reason(q, n, k, U, why):
+    """HTML text saying where the upper bound comes from."""
+    w = why.get((n, k))
+    if w is None: return 'Singleton bound'
+    rule, src, par = w
+    if rule == 'fact':
+        d = U[(n, k)] + 1
+        if src == 'LP':
+            return f'no \\([{n},{k},{d}]\\) code by linear programming, <a href="{REPO}/blob/main/results/q{q}/certs/q{q}_n{n}_k{k}_d{d}.json">certificate</a>'
+        return f'no \\([{n},{k},{d}]\\) code {cite(src)}'
+    if rule == 'johnson':
+        return f'no [{n},{k},{U[(n, k)] + 1}] code by the Johnson bound as sharpened by Brouwer and Tolhuizen {cite("BT1993")}'
+    return RULE[rule].format(m=par[0], j=par[1])
+
+CSS = '''body { margin: 0; font-family: "DejaVu Sans", "Noto Sans", "Segoe UI", sans-serif; color: #000; }
+nav { display: flex; flex-wrap: wrap; background: hsl(230, 40%, 90%); position: sticky; top: 0; z-index: 3; }
+nav a { padding: 8px 14px; color: #000; text-decoration: none; }
+nav a:hover, nav a.active { background: hsl(230, 40%, 80%); }
+main { padding: 0 16px 24px; }
+p, li { line-height: 150%; }
+a { color: #1a3a8a; }
+.wrap { overflow: auto; max-height: calc(100vh - 170px); border: 1px solid #ccc; }
+table.grid { border-collapse: separate; border-spacing: 0; font-size: 12px; }
+table.grid th, table.grid td { border-right: 1px solid #e2e2e2; border-bottom: 1px solid #e2e2e2; padding: 1px 3px; text-align: center; white-space: nowrap; }
+table.grid thead th { position: sticky; top: 0; background: #f3f3f3; z-index: 2; }
+table.grid tbody th { position: sticky; left: 0; background: #f3f3f3; z-index: 1; }
+table.grid td.e { color: #777; }
+table.grid td.n, .key span.n { background: hsl(140, 45%, 85%); }
+table.grid td.c, .key span.c { background: hsl(40, 90%, 85%); }
+.key span.e { color: #777; }
+table.grid td:hover { outline: 1px solid #000; cursor: pointer; }
+table.grid td.pin { outline: 2px solid #1a3a8a; }
+.key span { display: inline-block; padding: 0 6px; margin-right: 6px; border: 1px solid #ccc; font-size: 12px; }
+#info { min-height: 3em; font-size: 13px; }
+table.list { border-collapse: collapse; display: block; overflow-x: auto; max-width: 100%; }
+table.list th, table.list td { border-bottom: 1px solid #ccc; padding: 3px 10px; text-align: left; }
+'''
+
+SCRIPT = '''<script>
+const info = document.getElementById('info');
+const grid = document.querySelector('table.grid');
+let pinned = null;
+grid.addEventListener('mouseover', e => {
+  const td = e.target.closest('td'); if (pinned || !td || !td.dataset.n) return;
+  show(td);
+});
+grid.addEventListener('click', e => {
+  const td = e.target.closest('td'); if (!td || !td.dataset.n) return;
+  if (pinned) pinned.classList.remove('pin');
+  pinned = (pinned === td) ? null : td;
+  if (pinned) pinned.classList.add('pin');
+  show(td);
+});
+function show(td) {
+  info.innerHTML = td.dataset.t;
+  if (window.renderMathInElement) renderMathInElement(info);
+}
+</script>'''
+
+def build(indep):
+    os.makedirs('docs', exist_ok=True)
+    open('docs/style.css', 'w').write(CSS)
+    rows_overview = []
+    for q, nmax in FIELDS.items():
+        ct, U, why, done = ours(q, indep, nmax)
+        stat = {'better': 0, 'weaker': 0, 'exact': 0, 'open': 0}
+        head = ''.join(f'<th>{k}</th>' for k in range(1, nmax + 1))
+        trs = []
+        for n in range(1, nmax + 1):
+            tds = []
+            for k in range(1, nmax + 1):
+                if k > n: tds.append('<td></td>'); continue
+                l, uct = ct[(n, k)]; u = U[(n, k)]
+                best = min(u, uct)
+                cls = ''
+                if u < uct: cls = 'n'; stat['better'] += 1
+                elif u > uct: cls = 'c'; stat['weaker'] += 1
+                if l == best: stat['exact'] += 1
+                else: stat['open'] += 1
+                if l == best and not cls: cls = 'e'
+                ub_txt = reason(q, n, k, U, why) if u <= uct else f'codetables.de {cite("Grassl")}, not yet reproduced (our bound so far: {u})'
+                t = (f'\\([{n},{k}]_{q}\\): {dtex(l, best)}. Lower bound {l}: codetables.de, '
+                     f'<a href="{CT.format(q=q, n=n, k=k)}">construction</a>. Upper bound {best}: {ub_txt}.')
+                tds.append(f'<td class="{cls}" data-n="1" data-t="{html.escape(t)}">{iv(l, best)}</td>')
+            trs.append(f'<tr><th>{n}</th>{"".join(tds)}</tr>')
+        status = '' if done >= nmax else f' The upper bounds are being recomputed; so far up to \\(n = {done}\\), beyond that the bounds of codetables.de are shown.'
+        body = f'''<h1>Bounds on \\(d_{q}(n,k)\\)</h1>
+<p>Rows: length \\(n\\), columns: dimension \\(k\\). An entry \\(a\\)&ndash;\\(b\\) means \\(a \\le d_{q}(n,k) \\le b\\). Move the mouse over an entry to see where the bounds come from; a click keeps the entry, a second click releases it.{status}</p>
+<p class="key"><span class="n">upper bound better than codetables.de</span><span class="c">upper bound taken from codetables.de, not yet reproduced</span><span class="e">exact</span></p>
+<p id="info">&nbsp;</p>
+<div class="wrap"><table class="grid">
+<thead><tr><th>n\\k</th>{head}</tr></thead>
+<tbody>
+{"".join(trs)}
+</tbody>
+</table></div>'''
+        open(f'docs/q{q}.html', 'w').write(page(f'Bounds on d_{q}(n,k)', body, f'q{q}', SCRIPT))
+        rows_overview.append(f'<tr><td><a target="_self" href="q{q}.html">\\({q}\\)</a></td><td>\\(n \\le {nmax}\\)</td><td>{stat["exact"]}</td><td>{stat["open"]}</td><td>{stat["better"]}</td><td>{stat["weaker"]}</td></tr>')
+    refs = ''.join(ref_item(r) for r in REFS.values())
+    body = f'''<h1>Bounds on the minimum distance of linear codes</h1>
+<p>A linear \\([n,k]_q\\) code is a \\(k\\)-dimensional subspace \\(C\\) of \\(\\mathbb{{F}}_q^n\\), where \\(\\mathbb{{F}}_q\\) is the field with \\(q\\) elements.
+Its minimum distance \\(d\\) is the smallest Hamming distance between two distinct codewords, that is, the smallest number of coordinates
+in which two distinct elements of \\(C\\) differ. Since \\(C\\) is linear, \\(d\\) is also the smallest number of nonzero coordinates of a nonzero codeword.
+Such a code is called an \\([n,k,d]_q\\) code.
+Let \\(d_q(n,k)\\) be the largest \\(d\\) such that an \\([n,k,d]_q\\) code exists. These tables give lower and
+upper bounds for small parameters. Apart from the entries marked as not yet reproduced, every upper bound is proved here:
+by a published result, by linear programming with an exact certificate, or by an elementary construction from another entry.
+The lower bounds are taken from <a href="https://codetables.de">codetables.de</a> for the time being; an open database of
+the corresponding codes is planned.</p>
+<p>Other tables: <a href="https://codetables.de">codetables.de</a> by M. Grassl covers larger lengths, but many of its upper
+bounds go back to Brouwer's tables of 2007 without a derivation on the entry pages.
+<a href="http://mint.sbg.ac.at/table.php?i=c">MinT</a> covers fields of size up to 256.
+<a href="http://mars39.lomo.jp/opu/griesmer.htm">Maruta's tables</a> give the exact values of \\(n_q(k,d)\\), the smallest \\(n\\) such that an \\([n,k,d]_q\\) code exists, for small \\(k\\).
+Here every upper bound can be traced back through the scripts and data in the <a href="{REPO}">repository</a>, and every
+bound obtained by linear programming has a certificate that can be checked in exact arithmetic.</p>
+<table class="list">
+<tr><th>\\(q\\)</th><th>range</th><th>exact</th><th>open</th><th>upper bound better than codetables.de</th><th>not yet reproduced</th></tr>
+{"".join(rows_overview)}
+</table>
+<h2>References</h2>
+<ol>{refs}</ol>
+<p style="font-size:13px">Maintained by <a href="https://benjaminsambale.github.io/">Benjamin Sambale</a>. Generated {datetime.date.today().isoformat()}.</p>'''
+    open('docs/index.html', 'w').write(page('Bounds on linear codes', body, 'home'))
+
+if __name__ == '__main__':
+    build(sys.argv[1])

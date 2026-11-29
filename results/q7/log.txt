@@ -1,0 +1,49 @@
+n=2 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=3 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=4 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=5 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=6 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=7 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=8 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=9 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=10 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=11 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=12 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=13 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=14 tasks=0 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=15 tasks=1 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=16 tasks=2 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=17 tasks=2 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=18 tasks=3 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=19 tasks=5 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=20 tasks=8 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=21 tasks=12 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=22 tasks=14 newLP=0 weaker=0 stronger=0 conflicts=[] t=0s
+n=23 tasks=14 newLP=0 weaker=0 stronger=1 conflicts=[] t=0s
+n=24 tasks=14 newLP=0 weaker=0 stronger=2 conflicts=[] t=0s
+n=25 tasks=16 newLP=0 weaker=0 stronger=3 conflicts=[] t=1s
+n=26 tasks=16 newLP=0 weaker=0 stronger=5 conflicts=[] t=1s
+n=27 tasks=17 newLP=0 weaker=0 stronger=5 conflicts=[] t=1s
+n=28 tasks=19 newLP=0 weaker=0 stronger=5 conflicts=[] t=1s
+n=29 tasks=20 newLP=2 weaker=0 stronger=7 conflicts=[] t=1s
+n=30 tasks=18 newLP=0 weaker=0 stronger=11 conflicts=[] t=1s
+n=31 tasks=19 newLP=0 weaker=0 stronger=13 conflicts=[] t=1s
+n=32 tasks=20 newLP=0 weaker=0 stronger=13 conflicts=[] t=1s
+pass4 n=15 tasks=1 newLP=0 weaker=0 stronger=13 conflicts=[] t=0s
+pass4 n=16 tasks=2 newLP=0 weaker=0 stronger=13 conflicts=[] t=0s
+pass4 n=17 tasks=2 newLP=0 weaker=0 stronger=13 conflicts=[] t=0s
+pass4 n=18 tasks=3 newLP=0 weaker=0 stronger=13 conflicts=[] t=0s
+pass4 n=19 tasks=5 newLP=0 weaker=0 stronger=13 conflicts=[] t=0s
+pass4 n=20 tasks=8 newLP=0 weaker=0 stronger=13 conflicts=[] t=1s
+pass4 n=21 tasks=12 newLP=0 weaker=0 stronger=13 conflicts=[] t=1s
+pass4 n=22 tasks=14 newLP=0 weaker=0 stronger=13 conflicts=[] t=1s
+pass4 n=23 tasks=14 newLP=0 weaker=0 stronger=13 conflicts=[] t=1s
+pass4 n=24 tasks=14 newLP=0 weaker=0 stronger=13 conflicts=[] t=1s
+pass4 n=25 tasks=16 newLP=0 weaker=0 stronger=13 conflicts=[] t=2s
+pass4 n=26 tasks=16 newLP=0 weaker=0 stronger=13 conflicts=[] t=2s
+pass4 n=27 tasks=17 newLP=0 weaker=0 stronger=13 conflicts=[] t=2s
+pass4 n=28 tasks=19 newLP=0 weaker=0 stronger=13 conflicts=[] t=2s
+pass4 n=29 tasks=18 newLP=0 weaker=0 stronger=13 conflicts=[] t=2s
+pass4 n=30 tasks=18 newLP=0 weaker=0 stronger=13 conflicts=[] t=3s
+pass4 n=31 tasks=19 newLP=0 weaker=0 stronger=13 conflicts=[] t=3s
+pass4 n=32 tasks=20 newLP=0 weaker=0 stronger=13 conflicts=[] t=3s

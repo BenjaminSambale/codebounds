@@ -1,0 +1,6 @@
+minimum distance of the [23,7] code: 12
+weight distribution: {0: 1, 12: 472, 15: 1020, 18: 668, 21: 26}
+number of cosets with leader weight 0, 1, ...: [1, 46, 1012, 14168, 141680, 1076768, 6243272, 21143892, 14297042, 128570, 270]
+total 43046721 of 43046721
+covering radius: 10
+hence there is no [24,8,12]_3 code

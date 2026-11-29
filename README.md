@@ -1,0 +1,104 @@
+# Bounds on the minimum distance of linear codes
+
+Web pages: https://benjaminsambale.github.io/codebounds/
+
+A linear $[n,k]_q$ code is a $k$-dimensional subspace $C$ of $\mathbb{F}_q^n$, where $\mathbb{F}_q$ is the field with $q$ elements.
+Its minimum distance $d$ is the smallest Hamming distance between two distinct codewords, that is, the smallest number of coordinates in which two distinct elements of $C$ differ.
+Since $C$ is linear, $d$ is also the smallest number of nonzero coordinates of a nonzero codeword.
+Such a code is called an $[n,k,d]_q$ code.
+Let $d_q(n,k)$ be the largest $d$ such that an $[n,k,d]_q$ code exists.
+This repository contains complete tables of lower and upper bounds on $d_q(n,k)$ for
+
+| $q$ | 2 | 3, 4 | 5, 7, 8, 9 |
+|---|---|---|---|
+| $n$ | $\le 128$ | $\le 64$ | $\le 32$ |
+
+The upper bounds are computed from scratch. They come from
+
+* the Singleton bound,
+* published nonexistence results (`data/facts_literature.txt`, references in `data/references.tsv`),
+* the tables of T. Maruta on $n_q(k,d)$ for small $k$ (downloaded by `src/fetch_maruta.py`),
+* for $q = 2$, the Johnson bound as sharpened by Brouwer and Tolhuizen (`src/johnson.py`),
+* the Delsarte linear programming bound with additional restrictions (`src/lpbound.py`): weights excluded by the
+  tables computed so far; bounds for constant weight codes ($A_w \le A_q(n,d,w)$, and likewise for the dual code
+  with the known lower bound on its minimum distance), for $q = 2$ with the estimates (14)-(17) of Johnson
+  (IEEE Trans. Inform. Theory 17 (1971), 466-478); for $q = 2$ the inequalities of Brouwer
+  (IEEE Trans. Inform. Theory 39 (1993), 677-680) for words of large weight and for words of weight divisible by 4;
+  for $q = 2$ the Johnson bounds of 1962 and 1971 as linear inequalities in the weight distribution, which is
+  possible since in a linear code every codeword sees the weight distribution as its distance distribution.
+  Every such bound has an exact certificate (`results/q*/certs/`, checked by `src/verify_lp.py`),
+* the nonexistence of a $[24,8,12]_3$ code, which follows from the uniqueness of the $[23,7,12]_3$ code
+  (Bouyukliev and Simonis 2002) and the covering radius 10 of that code (`src/no_24_8_12_ternary.py`,
+  output in `results/no_24_8_12_ternary.out`),
+
+propagated through elementary constructions (zero coordinate, subcode, shortening, puncturing, parity extension,
+residual code, construction $Y_1$).
+For a small number of entries the upper bound of [codetables.de](https://codetables.de) is not yet reproduced; the
+web pages show its bound there and mark the entry.
+The lower bounds are taken from codetables.de for the time being.
+
+## Layout
+
+| path | content |
+|---|---|
+| `data/facts_literature.txt` | `N q n k d key`: there is no $[n,k,d]_q$ code, proved in the reference `key` |
+| `data/references.tsv` | the references |
+| `results/q*/bounds.txt` | upper bounds, lines `q n k u` |
+| `results/q*/facts_lp.txt` | bounds obtained by linear programming, `N q n k d LPb` with batch number $b$ |
+| `results/q*/certs/*.json` | the corresponding certificates |
+| `results/q*/log.txt` | log of the computation |
+| `src/` | scripts |
+| `docs/` | generated web pages |
+| `paper/` | data for the note *Missing upper bounds in the tables of linear codes*: the improved entries (`changes.csv`), the entries whose displayed upper bound is not justified on its entry page, the program `rigid.c` with the stored $[32,13,10]_2$ code (`gen32.txt`, `par32.txt`), and the programs of the search for a $[33,18,10]_3$ code (`search33/`: `t3.c` minimum distance and coset leader weights, `drv.py` subcodes of the $[36,18,12]_3$ code, `qcprep.py` and `qc3.c` quasi-cyclic and quasi-twisted codes; `drv.py` reads the entry pages of codetables.de for $[33,18]_3$ and $[23,7]_3$, which are not part of the repository) |
+| `cache/` | downloaded tables (not part of the repository) |
+
+## Reproducing
+
+The scripts need Python 3 and, for the linear programs, the exact LP solver [SoPlex](https://soplex.zib.de).
+
+```sh
+python3 src/fetch_codetables.py        # codetables.de -> cache/codetables/
+python3 src/fetch_maruta.py            # Maruta's tables -> cache/facts_maruta.txt
+python3 src/verify_all.py 2 results/q2 128    # likewise for q = 3, 4 (n <= 64) and q = 5, 7, 8, 9 (n <= 32)
+python3 src/build_site.py results
+```
+
+`verify_all.py` checks all certificates batch by batch in exact arithmetic against the bounds obtained from the
+published results and the earlier batches, without SoPlex and without codetables.de, and compares the result with
+`bounds.txt` (with `--write` it replaces `bounds.txt`).
+
+The certificates in `results/` were found in several passes. `independent.py` works through the lengths
+$n = 1, 2, \dots$ in turn; the certificates found for length $n$ form batch $n$ and only use bounds obtained before.
+`extra_pass.py` goes through the lengths once more, using everything found so far and the linear program with the
+additional inequalities; its certificates form the batches $1000p + n$ for pass $p$. Some passes only tested the
+entries where codetables.de has a better upper bound, others all open entries (option `all`); the passes and their
+ranges are recorded in `results/q*/log.txt`. The additional inequalities in `src/lpbound.py` were extended between
+the passes, so the certificates of earlier passes use fewer of them. A new computation with the current code, for
+instance
+
+```sh
+SOPLEX=/path/to/soplex python3 src/independent.py 2 results/q2 128 6
+SOPLEX=/path/to/soplex python3 src/extra_pass.py 2 results/q2 128 2 6 all
+python3 src/verify_all.py 2 results/q2 128 --write
+```
+
+may produce different certificates. codetables.de is only used to decide which bound the linear program should aim
+for.
+
+## Corrections
+
+Please report errors, missing results or new bounds as an issue.
+
+## License
+
+The scripts in `src/` and the programs in `paper/` (`rigid.c` and `search33/`) are licensed under the MIT License,
+see `LICENSE`.
+
+The data in `data/`, `results/` and `paper/` and the generated web pages in `docs/` are dedicated to the public domain under
+CC0 1.0, see `LICENSE-CC0`, with the following exceptions:
+
+* The lower bounds, and the upper bounds of the entries marked as not yet reproduced, shown on the web pages are taken
+  from codetables.de and are not covered by this dedication. Please cite them as requested on
+  [codetables.de](https://codetables.de/citation.php): M. Grassl, Bounds on the minimum distance of linear codes and
+  quantum codes, online available at http://www.codetables.de.
+* `docs/katex/` contains KaTeX 0.16.22, licensed under the MIT License, see `docs/katex/LICENSE`.
