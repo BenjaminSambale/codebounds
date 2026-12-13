@@ -107,6 +107,10 @@ def ours(q, indep, nmax):
     if os.path.exists(lg):
         for line in open(lg):
             if line.startswith('n='): done = int(line.split()[0][2:])
+    for line in open('paper/lp_dual/order.txt'):
+        f = re.match(r'q(\d+)_n(\d+)_k(\d+)_d(\d+)\.json', line.strip())
+        if f and int(f.group(1)) == q:
+            facts.append(('N', int(f.group(2)), int(f.group(3)), int(f.group(4)), 'DUAL'))
     lp = os.path.join(indep, f'q{q}', 'facts_lp.txt')
     if os.path.exists(lp):
         for line in open(lp):
@@ -114,6 +118,12 @@ def ours(q, indep, nmax):
             if int(f[2]) <= done: facts.append(('N', int(f[2]), int(f[3]), int(f[4]), 'LP'))
     base_L = {x: 1 for x in ct}; base_U = {(n, k): n - k + 1 for (n, k) in ct}
     _, U, why, _ = closure(q, base_L, base_U, facts)
+    # the certificates in paper/lp_dual use the bounds in paper/lp_dual/table.txt; inside the range of these
+    # pages they have to be proved here as well
+    for line in open('paper/lp_dual/table.txt'):
+        q0, n, k, v = map(int, line.split())
+        if q0 == q and (n, k) in U and U[(n, k)] > v:
+            sys.exit(f'paper/lp_dual uses ub_{q}({n},{k}) = {v}, but only {U[(n, k)]} is proved here')
     return ct, U, why, done
 
 def reason(q, n, k, U, why):
@@ -124,7 +134,10 @@ def reason(q, n, k, U, why):
     if rule == 'fact':
         d = U[(n, k)] + 1
         if src == 'LP':
-            return f'no \\([{n},{k},{d}]\\) code by linear programming, <a href="{REPO}/blob/main/results/q{q}/certs/q{q}_n{n}_k{k}_d{d}.json">certificate</a>'
+            return f'no \\([{n},{k},{d}]\\) code by linear programming, <a href="{REPO}/blob/master/results/q{q}/certs/q{q}_n{n}_k{k}_d{d}.json">certificate</a>'
+        if src == 'DUAL':
+            return (f'no \\([{n},{k},{d}]\\) code by linear programming with a case distinction on the minimum distance of the dual code, '
+                    f'<a href="{REPO}/blob/master/paper/lp_dual/q{q}_n{n}_k{k}_d{d}.json">certificate</a>')
         return f'no \\([{n},{k},{d}]\\) code {cite(src)}'
     if rule == 'johnson':
         return f'no [{n},{k},{U[(n, k)] + 1}] code by the Johnson bound as sharpened by Brouwer and Tolhuizen {cite("BT1993")}'
