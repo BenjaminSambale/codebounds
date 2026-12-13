@@ -39,6 +39,15 @@ def load_refs():
     return refs
 
 REFS = load_refs()
+
+# News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
+NEWS = [
+    ('2026-12-13', 'There are no \\([58,46,6]_2\\), \\([38,21,12]_3\\) and \\([31,23,7]_5\\) codes, by linear programming '
+     'with a case distinction on the minimum distance of the dual code. Hence \\(d_2(57,46) = 4\\), \\(d_2(58,46) = 5\\), '
+     '\\(d_5(31,23) = 6\\) and \\(d_5(32,23) \\le 7\\), and the upper bound \\(d_3(38,21) \\le 11\\) is now proved here.',
+     f'{REPO}/tree/master/paper/lp_dual'),
+    ('2026-11-29', 'First version.', ''),
+]
 UNPUBLISHED = {'email': 'unpublished', 'preprint': 'preprint', 'report': 'technical report', 'thesis': 'thesis', 'web': 'web page'}
 
 def ref_item(r):
@@ -228,6 +237,7 @@ def build(indep):
         open(f'docs/q{q}.html', 'w').write(page(f'Bounds on d_{q}(n,k)', body, f'q{q}', SCRIPT))
         rows_overview.append(f'<tr><td><a target="_self" href="q{q}.html">\\({q}\\)</a></td><td>\\(n \\le {nmax}\\)</td><td>{stat["exact"]}</td><td>{stat["open"]}</td><td>{stat["better"]}</td><td>{stat["weaker"]}</td></tr>')
     refs = ''.join(ref_item(r) for r in REFS.values())
+    news = ''.join(f'<li>{d}: {t}' + (f' <a href="{u}">Certificates</a>.' if u else '') + '</li>' for d, t, u in NEWS)
     body = f'''<h1>Bounds on the minimum distance of linear codes</h1>
 <p>A linear \\([n,k]_q\\) code is a \\(k\\)-dimensional subspace \\(C\\) of \\(\\mathbb{{F}}_q^n\\), where \\(\\mathbb{{F}}_q\\) is the field with \\(q\\) elements.
 Its minimum distance \\(d\\) is the smallest Hamming distance between two distinct codewords, that is, the smallest number of coordinates
@@ -249,6 +259,8 @@ bound obtained by linear programming has a certificate that can be checked in ex
 <tr><th>\\(q\\)</th><th>range</th><th>exact</th><th>open</th><th>upper bound better than codetables.de</th><th>not yet reproduced</th></tr>
 {"".join(rows_overview)}
 </table>
+<h2>News</h2>
+<ul>{news}</ul>
 <h2>References</h2>
 <ol>{refs}</ol>
 <p style="font-size:13px">Maintained by <a href="https://sambale.be/">Benjamin Sambale</a>. Generated {datetime.date.today().isoformat()}.</p>'''
