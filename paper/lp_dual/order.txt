@@ -1,0 +1,7 @@
+q2_n58_k46_d6.json
+q3_n38_k21_d12.json
+q5_n31_k23_d7.json
+q5_n41_k18_d20.json
+q5_n41_k23_d15.json
+q8_n35_k30_d5.json
+q9_n37_k30_d7.json
