@@ -1,0 +1,592 @@
+\documentclass[paper=a4,english,fontsize=11pt,parskip=half,abstract=true]{scrartcl}
+\usepackage{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[left=20mm,right=20mm,top=30mm,bottom=30mm]{geometry}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage[shortlabels]{enumitem}
+\usepackage{thmtools}
+\usepackage{mathtools}
+\mathtoolsset{centercolon}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[bookmarks=true,
+            pdftitle={Missing upper bounds in the tables of linear codes},
+            pdfauthor={Benjamin Sambale},
+            pdfkeywords={linear codes, minimum distance, tables of codes, nonexistence, Griesmer bound},
+            pdfstartview={FitH}]{hyperref}
+
+\newtheorem{Thm}{Theorem}
+\newtheorem{Lem}[Thm]{Lemma}
+\newtheorem{Prop}[Thm]{Proposition}
+\newtheorem{Cor}[Thm]{Corollary}
+\newtheorem{Con}[Thm]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{Def}[Thm]{Definition}
+\newtheorem{Ex}[Thm]{Example}
+\addto\extrasenglish{\def\sectionautorefname{Section}\def\subsectionautorefname{Subsection}}
+\numberwithin{equation}{section}
+
+\setcounter{MaxMatrixCols}{25}
+\allowdisplaybreaks[1]
+\newenvironment{sm}{\bigl(\begin{smallmatrix}}{\end{smallmatrix}\bigr)}
+
+\renewcommand{\phi}{\varphi}
+\newcommand{\C}{\mathrm{C}}
+\newcommand{\N}{\mathrm{N}}
+\newcommand{\Z}{\mathrm{Z}}
+\newcommand{\pcore}{\mathrm{O}}
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\F}{\mathrm{F}}
+\newcommand{\cohom}{\mathrm{H}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Out}{\operatorname{Out}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PU}{\operatorname{PU}}
+\newcommand{\Sz}{\operatorname{Sz}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\IBr}{\operatorname{IBr}}
+\newcommand{\Bl}{\operatorname{Bl}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Syl}{\operatorname{Syl}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Ker}{\operatorname{Ker}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\CF}{\operatorname{CF}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\tt}{\mathrm{t}}
+\newcommand{\wt}{\operatorname{wt}}
+\theoremstyle{remark}
+\newtheorem{Rem}[Thm]{Remark}
+
+\title{Missing upper bounds in the tables of linear codes}
+\author{Benjamin Sambale\footnote{Institut für Algebra, Zahlentheorie und Diskrete Mathematik, Leibniz Universität Hannover, Welfengarten 1, 30167 Hannover, Germany,
+\href{mailto:sambale@math.uni-hannover.de}{sambale@math.uni-hannover.de}}}
+\date{\today}
+
+\begin{document}
+\frenchspacing
+\maketitle
+\begin{abstract}\noindent
+We compare the upper bounds in Grassl's tables of linear codes with published nonexistence results and with Maruta's tables of the minimum length of linear codes of small dimension. Propagating these results by elementary constructions improves the upper bound of 1802 entries of the tables, and 209 of them become exact values. For instance, there is no binary $[32,14,9]$ code, so the largest minimum distance of a binary $[32,14]$ code is $8$. The linear programming bound with several families of additional inequalities and exact certificates yields $18$ nonexistence results for small lengths that are contained neither in these tables nor in the tables MinT of Sch\"urer and Schmid, for instance there is no binary $[62,19,22]$ code. Applying the same conditions to the dual code, with a case distinction on its minimum distance, we obtain ten further such results, for instance there is no $[31,23,7]$ code over $\FF_5$. Combining a recent result of Grauman with Construction~$Y_1$, we show that a Sidon set in $\FF_2^{12}$ has at most $84$ elements. Moreover, some entries of the tables display upper bounds that are not justified by their own derivation.
+\end{abstract}
+
+\textbf{Keywords:} linear codes, minimum distance, tables of codes, nonexistence, Griesmer bound\\
+\textbf{AMS classification:} 94B05, 94B65
+
+\section{Introduction}\label{secintro}
+
+For a prime power $q$ and $1\le k\le n$ let $d_q(n,k)$ be the largest $d$ such that a linear $[n,k,d]_q$ code exists, and let $n_q(k,d)$ be the smallest $n$ such that a linear $[n,k,d]_q$ code exists. The tables~\cite{codetables} of Grassl are the standard reference for lower and upper bounds on $d_q(n,k)$ for $q\in\{2,3,4,5,7,8,9\}$ and $n\le 256,243,256,130,100,130,130$ respectively. We denote these bounds by $\mathrm{lb}_q(n,k)\le d_q(n,k)\le\mathrm{ub}_q(n,k)$. All statements about~\cite{codetables} refer to its state on 28 November 2026. According to the entry pages of~\cite{codetables}, the upper bounds are taken from the tables of Brouwer, for binary codes ``as of 2007-02-13''.
+
+We compare these upper bounds with nonexistence results published since then and with the tables~\cite{Maruta} of Maruta on $n_q(k,d)$ for $3\le k\le 6$. The elementary rules in \autoref{lemrules} then propagate each new bound to further entries. \autoref{tabsummary} summarizes the outcome. Combining the nonexistence of $[48,37,5]_2$ codes due to Grauman~\cite{Grauman} with Construction~$Y_1$, we show in \autoref{propsidon} that there is no $[84,72,5]_2$ code. Hence, a Sidon set in $\FF_2^{12}$ has at most $84$ elements.
+
+In \autoref{seclp} we apply the linear programming bound with additional inequalities to $q=2$ and $n\le 128$, to $q\in\{3,4\}$ and $n\le 64$, and to $q\in\{5,7,8,9\}$ and $n\le 32$. This gives $18$ new nonexistence results (\autoref{thmlp}) and $52$ further improved entries of~\cite{codetables} (\autoref{tablp}). The $9$ entries for $q\in\{7,8\}$ in \autoref{tablp} are also contained in the tables~\cite{MinT} of Sch\"urer and Schmid. In \autoref{secdual} we apply the conditions of the linear program to the dual code as well, with a case distinction on its minimum distance. This yields the exact values $d_2(57,46)=4$, $d_2(58,46)=5$ and $d_5(31,23)=6$, which are open in~\cite{codetables} and~\cite{MinT}, and eight further nonexistence results over $\FF_4$ and $\FF_5$ that are contained in neither table. The first two exact values also follow from a recent result of Grauman~\cite{Grauman}. In \autoref{secternary} we prove the upper bound $d_3(24,8)\le 11$, for which~\cite{codetables} gives no reference, and discuss the entry $\mathrm{ub}_3(33,18)=9$, which we could not verify.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$q$&2&3&4&5&7&8&9&total\\
+\midrule
+improved upper bounds&174&62&32&793&111&79&551&1802\\
+new exact values of $d_q(n,k)$&87&19&14&33&18&5&33&209\\
+\bottomrule
+\end{tabular}
+\caption{Entries of~\cite{codetables} improved in this note}\label{tabsummary}
+\end{table}
+
+\section{Propagation rules}\label{secrules}
+
+The following facts are well known. We include proofs for the convenience of the reader. Recall that the existence of an $[n,k,\ge d]_q$ code implies the existence of an $[n,k,d']_q$ code for every $1\le d'\le d$. Indeed, puncturing a coordinate in the support of a codeword of minimum weight and appending a zero coordinate lowers the minimum distance by exactly one.
+
+\begin{Lem}\label{lemrules}
+Suppose that an $[n,k,d]_q$ code $C$ exists. Then there exist codes with the following parameters:
+\begin{enumerate}[(a)]
+\item\label{zero} $[n+1,k,d]_q$.
+\item\label{sub} $[n,k-1,\ge d]_q$ if $k\ge 2$.
+\item\label{short} $[n-1,k-1,\ge d]_q$ if $k\ge 2$.
+\item\label{punct} $[n-1,k,\ge d-1]_q$ if $d\ge 2$.
+\item\label{parity} $[n+1,k,d+1]_2$ if $q=2$ and $d$ is odd.
+\item\label{res} $[n-d,k-1,\ge\lceil d/q\rceil]_q$ if $k\ge 2$.
+\item\label{Y1} $[n-w,k-w+1,\ge d]_q$ if $k<n$ and the dual code $C^\perp$ has minimum distance $w\le k$.
+\end{enumerate}
+\end{Lem}
+\begin{proof}
+\ref{zero}, \ref{sub}, \ref{short}, \ref{punct} and \ref{parity} are obtained by appending a zero coordinate, by taking a subcode, by shortening, by puncturing and by appending a parity check bit respectively.
+
+\ref{res}: Let $c\in C$ with $\wt(c)=d$ and let $R$ be the code obtained from $C$ by deleting the coordinates in the support $S$ of $c$. Let $x\in C\setminus\FF_qc$. For $\lambda\in\FF_q$ we have $\wt(x+\lambda c)=\wt_R(x)+\lvert\{i\in S:x_i\ne-\lambda c_i\}\rvert$, where $\wt_R(x)$ is the weight of the image of $x$ in $R$. Since every $i\in S$ satisfies $x_i=-\lambda c_i$ for exactly one $\lambda$, there exists $\lambda\in\FF_q$ such that $x_i=-\lambda c_i$ for at least $d/q$ elements $i\in S$. Since $x+\lambda c\ne 0$, we obtain $d\le\wt(x+\lambda c)\le\wt_R(x)+d-d/q$. Hence, $\wt_R(x)\ge d/q>0$. In particular, the kernel of $C\to R$ is $\FF_qc$ and $R$ is an $[n-d,k-1,\ge\lceil d/q\rceil]_q$ code.
+
+\ref{Y1}: Let $y\in C^\perp$ with $\wt(y)=w$ and support $T$. The restriction of $C$ to $T$ lies in $\{z\in\FF_q^T:\sum_{i\in T}y_iz_i=0\}$, which has dimension $w-1$. Hence, the subcode of $C$ vanishing on $T$ has dimension at least $k-w+1\ge 1$. Deleting the coordinates in $T$ yields an $[n-w,\ge k-w+1,\ge d]_q$ code. Now take a subcode.
+\end{proof}
+
+\autoref{lemrules}\ref{res} is the one-step Griesmer bound, and \ref{Y1} is Construction~$Y_1$. We use the lemma in the contrapositive form. For example, \ref{short} gives $d_q(n,k)\le d_q(n-1,k-1)$, and \ref{Y1} shows: if $\mathrm{ub}_q(n,n-k)\le k$ and $\mathrm{ub}_q(n-w,k-w+1)<d$ for $1\le w\le\mathrm{ub}_q(n,n-k)$, then there is no $[n,k,d]_q$ code. Starting from the upper bounds of~\cite{codetables} and the nonexistence results of \autoref{secbinary} and \autoref{secmaruta}, we apply all rules repeatedly until no bound changes. The same is done for the lower bounds with \ref{zero} to \ref{parity}. No contradiction between lower and upper bounds occurs.
+
+Apart from the entries discussed in \autoref{secunjust}, the rules \ref{zero} to \ref{res} change only one entry of~\cite{codetables}: the table shows $\mathrm{ub}_9(124,17)=98$, whereas the entry page derives $96$. Construction~$Y_1$ is not used for upper bounds in~\cite{codetables}, and it alone improves 16, 17 and 71 entries for $q=2,5,7$ respectively.
+
+\section{Binary \texorpdfstring{$[32,14,9]$}{[32,14,9]} codes}\label{sec32}
+
+For $v\in\FF_2^n$ let $\wt(v)$ be the number of nonzero coordinates of $v$, and for a code $C$ let $d(v,C):=\min\{\wt(v+c):c\in C\}$.
+
+\begin{Lem}\label{lemequiv}
+The following statements are equivalent:
+\begin{enumerate}[(a)]
+\item\label{a} There exists a $[32,14,9]_2$ code.
+\item\label{b} There exists a $[33,14,10]_2$ code.
+\item\label{c} There exist a $[32,13,\ge10]_2$ code $C$ and $v\in\FF_2^{32}$ such that $d(v,C)\ge 9$, that is, $C$ has covering radius at least $9$.
+\item\label{d} There exists a set of $33$ vectors in $\FF_2^{19}$ such that every subset of size at most $9$ is linearly independent.
+\end{enumerate}
+\end{Lem}
+\begin{proof}
+\ref{a}$\Leftrightarrow$\ref{b}: This follows from \autoref{lemrules}\ref{parity} and \ref{punct}.
+
+\ref{b}$\Rightarrow$\ref{c}: Let $D$ be a $[33,14,10]_2$ code. Choose a coordinate $i$ and $w\in D$ with $w_i=1$. Let $C$ be the code obtained from $\{c\in D:c_i=0\}$ by deleting the $i$-th coordinate, and let $v$ be obtained from $w$ by deleting the $i$-th coordinate. Then $C$ is a $[32,13,\ge10]_2$ code. For $c\in D$ with $c_i=0$ the codeword $w+c$ is nonzero and has $i$-th coordinate $1$. Hence, $\wt(w+c)-1\ge 9$, that is, $d(v,C)\ge 9$.
+
+\ref{c}$\Rightarrow$\ref{b}: The code $D$ spanned by $C\times\{0\}$ and $(v,1)$ has dimension $14$. Every element of $D\setminus(C\times\{0\})$ has the form $(v+c,1)$ with $c\in C$ and therefore weight at least $10$. Hence, $D$ is a $[33,14,\ge10]_2$ code.
+
+\ref{b}$\Leftrightarrow$\ref{d}: A nonzero vector $x\in\FF_2^{33}$ lies in the kernel of a $19\times 33$ matrix $H$ if and only if the columns of $H$ indexed by the support of $x$ add up to $0$. Hence, the kernel of $H$ has minimum distance at least $10$ if and only if every set of at most $9$ columns of $H$ is linearly independent. Applying this to a parity-check matrix of a $[33,14,10]_2$ code gives \ref{d}. Conversely, if the columns of $H$ satisfy \ref{d}, then the kernel of $H$ is a $[33,k,\ge10]_2$ code with $k\ge 14$, and every $14$-dimensional subcode is a $[33,14,\ge10]_2$ code.
+\end{proof}
+
+\begin{Thm}\label{main}
+There is no binary linear $[32,14,9]$ code. In particular, $d_2(32,14)=8$.
+\end{Thm}
+\begin{proof}
+Bouyukliev and Jacobsson~\cite{BouyuklievJacobsson} showed that there is no $[33,14,10]_2$ code. Their proof is computer-based and works with the dual codes, which correspond to the sets of vectors in \autoref{lemequiv}\ref{d}. By \autoref{lemequiv}, there is no $[32,14,9]_2$ code. A $[32,14,8]_2$ code exists by~\cite{codetables}.
+\end{proof}
+
+\begin{Rem}\label{remrigid}
+\autoref{lemequiv}\ref{c} suggests looking for $[32,13,10]_2$ codes with large covering radius. For the $[32,13,10]_2$ code stored in~\cite{codetables} (which is the starting point of the lower bounds $d_2(29,11)=d_2(30,12)=d_2(31,13)=9$ there), a breadth-first search over the $2^{19}$ syndromes gives the coset leader weight distribution
+\[1,\ 32,\ 496,\ 4960,\ 35960,\ 160331,\ 225088,\ 96821,\ 599\qquad(\text{weights }0,\dots,8).\]
+So its covering radius is $8$. Moreover, it is rigid in the following sense: let $H$ be a parity-check matrix of this code. For each of the $32$ columns $h$ of $H$, the only vector of $\FF_2^{19}$ that can be added to the remaining $31$ columns without creating a dependent set of size at most $9$ is $h$ itself. A C program in the repository performs both computations.
+\end{Rem}
+
+\section{Binary codes}\label{secbinary}
+
+\autoref{tabfacts} lists the nonexistence results for binary codes that we use. They were all published after 2007, and none of them is taken into account in~\cite{codetables}. The results of~\cite{Feulner} for $[43,17,13]_2$ and $[57,30,13]_2$ are stated in Table~2 of that paper as the upper bound $12$ for $d_2(43,17)$ and $d_2(57,30)$. The last four rows are preprints.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ll}
+\toprule
+nonexistent codes&source\\
+\midrule
+$[33,14,10]_2$, $[34,15,10]_2$, $[35,16,10]_2$, $[33,18,8]_2$,&\cite{BouyuklievJacobsson}\\
+$[34,19,8]_2$, $[35,20,8]_2$, $[36,21,8]_2$, $[37,22,8]_2$&\\
+$[35,10,13]_2$&\cite{TjhaiTomlinsonGrassl,Feulner}\\
+$[43,17,13]_2$, $[57,30,13]_2$&\cite{Feulner}\\
+$[36,11,13]_2$, $[37,12,13]_2$, $[41,14,14]_2$&\cite{BouyuklievaBouyukliev}\\
+$[47,10,20]_2$, $[85,9,40]_2$&\cite{Kurz46}\\
+\midrule
+$[65,9,29]_2$, $[66,9,30]_2$, $[122,10,57]_2$, $[123,10,58]_2$&\cite{TangFan}\\
+$[93,9,44]_2$&\cite{KurzSO}\\
+$[253,238,5]_2$&\cite{Thornburgh}\\
+$[48,37,5]_2$, $[85,73,5]_2$&\cite{Grauman}\\
+\bottomrule
+\end{tabular}
+\caption{Nonexistence results for binary codes}\label{tabfacts}
+\end{table}
+
+\begin{Thm}\label{thmbinary}
+For every row $[n,k]$ of \autoref{tabbinary} we have $d_2(n,k)\le u$, where $u$ is the entry in the third column.
+\end{Thm}
+\begin{proof}
+Apply \autoref{lemrules} to the bounds of~\cite{codetables} and the results in \autoref{tabfacts}, as explained in \autoref{secrules}.
+\end{proof}
+
+By Czerwinski and Pott~\cite[Corollary~5.1]{CzerwinskiPott}, there is no $[n,n-t,5]_2$ code if and only if every Sidon set in $\FF_2^t$ has at most $n$ elements. Grauman~\cite{Grauman} showed that a Sidon set in $\FF_2^{11}$ has at most $48$ elements and a Sidon set in $\FF_2^{12}$ has at most $85$ elements. These are the nonexistence results for $[48,37,5]_2$ and $[85,73,5]_2$ codes in \autoref{tabfacts}. Construction~$Y_1$ improves the second bound.
+
+\begin{Prop}\label{propsidon}
+There is no $[84,72,5]_2$ code. Hence, $d_2(84,72)=4$, $d_2(85,72)\le 5$, and a Sidon set in $\FF_2^{12}$ has at most $84$ elements.
+\end{Prop}
+\begin{proof}
+Let $C$ be an $[84,72,5]_2$ code. Its dual code $C^\perp$ is an $[84,12]_2$ code. Hence, the minimum distance $w$ of $C^\perp$ satisfies $w\le\mathrm{ub}_2(84,12)=36$ by~\cite{codetables}. By \autoref{lemrules}\ref{Y1}, there is an $[84-w,73-w,\ge 5]_2$ code. Shortening it $36-w$ times yields a $[48,37,\ge 5]_2$ code by \autoref{lemrules}\ref{short}. This contradicts $d_2(48,37)=4$~\cite{Grauman}. An $[85,72,6]_2$ code would yield an $[84,72,5]_2$ code by \autoref{lemrules}\ref{punct}. The lower bound $d_2(84,72)\ge 4$ is given in~\cite{codetables}. The last claim follows from~\cite[Corollary~5.1]{CzerwinskiPott} with $t=12$ and $n=84$.
+\end{proof}
+
+{\small
+\begin{longtable}{ccc@{\hspace{2em}}ccc@{\hspace{2em}}ccc}
+\caption{Improved entries for $q=2$: $[n,k]$, the bounds of~\cite{codetables} and the new upper bound $u$. Entries marked $^*$ depend on the preprints in \autoref{tabfacts}, entries marked $^\dagger$ follow from~\cite{codetables} by Construction~$Y_1$ alone.}\label{tabbinary}\\
+\toprule
+$[n,k]$&\cite{codetables}&$u$&$[n,k]$&\cite{codetables}&$u$&$[n,k]$&\cite{codetables}&$u$\\
+\midrule
+\endfirsthead
+\toprule
+$[n,k]$&\cite{codetables}&$u$&$[n,k]$&\cite{codetables}&$u$&$[n,k]$&\cite{codetables}&$u$\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$[65,9]$ & 28--29 & 28$^*$ & $[37,23]$ & 6--7 & 6 & $[49,34]$ & 6--7 & 6\\
+$[66,9]$ & 29--30 & 29$^*$ & $[38,23]$ & 6--8 & 6--7 & $[50,34]$ & 6--8 & 6--7\\
+$[84,9]$ & 38--39 & 38 & $[38,24]$ & 6--7 & 6 & $[50,35]$ & 6--7 & 6\\
+$[85,9]$ & 39--40 & 39 & $[39,24]$ & 6--8 & 6--7 & $[51,35]$ & 6--8 & 6--7\\
+$[92,9]$ & 42--43 & 42$^*$ & $[75,24]$ & 20--25 & 20--24 & $[51,36]$ & 6--7 & 6\\
+$[93,9]$ & 42--44 & 42--43$^*$ & $[76,24]$ & 21--26 & 21--25 & $[52,36]$ & 6--8 & 6--7\\
+$[35,10]$ & 12--13 & 12 & $[39,25]$ & 6--7 & 6 & $[48,37]$ & 4--5 & 4$^*$\\
+$[36,10]$ & 13--14 & 13 & $[40,25]$ & 6--8 & 6--7 & $[49,37]$ & 5--6 & 5$^*$\\
+$[46,10]$ & 18--19 & 18 & $[44,25]$ & 8--9 & 8 & $[52,37]$ & 6--7 & 6\\
+$[47,10]$ & 19--20 & 19 & $[45,25]$ & 8--10 & 8--9 & $[53,37]$ & 6--8 & 6--7\\
+$[122,10]$ & 56--57 & 56$^*$ & $[52,25]$ & 12--13 & 12 & $[49,38]$ & 4--5 & 4$^*$\\
+$[123,10]$ & 56--58 & 56--57$^*$ & $[53,25]$ & 12--14 & 12--13 & $[50,38]$ & 5--6 & 5$^*$\\
+$[161,10]$ & 76--77 & 76 & $[76,25]$ & 20--25 & 20--24 & $[53,38]$ & 6--7 & 6\\
+$[162,10]$ & 76--78 & 76--77 & $[77,25]$ & 21--26 & 21--25 & $[54,38]$ & 6--8 & 6--7\\
+$[36,11]$ & 12--13 & 12 & $[166,25]$ & 58--69 & 58--68$^\dagger$ & $[50,39]$ & 4--5 & 4$^*$\\
+$[37,11]$ & 13--14 & 13 & $[167,25]$ & 58--70 & 58--69$^\dagger$ & $[51,39]$ & 5--6 & 5$^*$\\
+$[235,11]$ & 112--113 & 112$^*$ & $[40,26]$ & 6--7 & 6 & $[51,40]$ & 4--5 & 4$^*$\\
+$[236,11]$ & 112--114 & 112--113$^*$ & $[41,26]$ & 6--8 & 6--7 & $[52,40]$ & 5--6 & 5$^*$\\
+$[238,11]$ & 112--115 & 112--114$^*$ & $[45,26]$ & 8--9 & 8 & $[52,41]$ & 4--5 & 4$^*$\\
+$[239,11]$ & 113--116 & 113--115$^*$ & $[46,26]$ & 8--10 & 8--9 & $[53,41]$ & 5--6 & 5$^*$\\
+$[37,12]$ & 12--13 & 12 & $[53,26]$ & 11--13 & 11--12 & $[53,42]$ & 4--5 & 4$^*$\\
+$[38,12]$ & 13--14 & 13 & $[54,26]$ & 12--14 & 12--13 & $[54,42]$ & 5--6 & 5$^*$\\
+$[32,14]$ & 8--9 & 8 & $[61,26]$ & 15--17 & 15--16 & $[54,43]$ & 4--5 & 4$^*$\\
+$[33,14]$ & 9--10 & 9 & $[62,26]$ & 16--18 & 16--17 & $[55,43]$ & 5--6 & 5$^*$\\
+$[40,14]$ & 12--13 & 12 & $[77,26]$ & 20--25 & 20--24 & $[55,44]$ & 4--5 & 4$^*$\\
+$[41,14]$ & 12--14 & 12--13 & $[78,26]$ & 20--26 & 20--25 & $[56,44]$ & 5--6 & 5$^*$\\
+$[33,15]$ & 8--9 & 8 & $[167,26]$ & 57--69 & 57--68$^\dagger$ & $[56,45]$ & 4--5 & 4$^*$\\
+$[34,15]$ & 9--10 & 9 & $[168,26]$ & 58--70 & 58--69$^\dagger$ & $[57,45]$ & 5--6 & 5$^*$\\
+$[41,15]$ & 12--13 & 12 & $[46,27]$ & 8--9 & 8 & $[66,46]$ & 8--9 & 8\\
+$[42,15]$ & 12--14 & 12--13 & $[47,27]$ & 8--10 & 8--9 & $[67,46]$ & 8--10 & 8--9\\
+$[49,15]$ & 16--17 & 16 & $[54,27]$ & 11--13 & 11--12 & $[67,47]$ & 8--9 & 8\\
+$[50,15]$ & 16--18 & 16--17 & $[55,27]$ & 12--14 & 12--13 & $[68,47]$ & 8--10 & 8--9\\
+$[65,15]$ & 24--25 & 24 & $[62,27]$ & 15--17 & 15--16 & $[201,71]$ & 39--61 & 39--60$^\dagger$\\
+$[66,15]$ & 24--26 & 24--25 & $[63,27]$ & 16--18 & 16--17 & $[202,71]$ & 40--62 & 40--61$^\dagger$\\
+$[34,16]$ & 8--9 & 8 & $[78,27]$ & 20--25 & 20--24 & $[84,72]$ & 4--5 & 4$^*$\\
+$[35,16]$ & 9--10 & 9 & $[79,27]$ & 20--26 & 20--25 & $[85,72]$ & 4--6 & 4--5$^*$\\
+$[42,16]$ & 12--13 & 12 & $[47,28]$ & 8--9 & 8 & $[202,72]$ & 39--61 & 39--60$^\dagger$\\
+$[43,16]$ & 12--14 & 12--13 & $[48,28]$ & 8--10 & 8--9 & $[203,72]$ & 40--62 & 40--61$^\dagger$\\
+$[50,16]$ & 16--17 & 16 & $[55,28]$ & 11--13 & 11--12 & $[85,73]$ & 4--5 & 4$^*$\\
+$[51,16]$ & 16--18 & 16--17 & $[56,28]$ & 12--14 & 12--13 & $[86,73]$ & 4--6 & 4--5$^*$\\
+$[66,16]$ & 24--25 & 24 & $[63,28]$ & 15--17 & 15--16 & $[86,74]$ & 4--5 & 4$^*$\\
+$[67,16]$ & 24--26 & 24--25 & $[64,28]$ & 16--18 & 16--17 & $[87,74]$ & 4--6 & 4--5$^*$\\
+$[43,17]$ & 12--13 & 12 & $[48,29]$ & 8--9 & 8 & $[87,75]$ & 4--5 & 4$^*$\\
+$[44,17]$ & 12--14 & 12--13 & $[49,29]$ & 8--10 & 8--9 & $[88,75]$ & 4--6 & 4--5$^*$\\
+$[51,17]$ & 16--17 & 16 & $[56,29]$ & 11--13 & 11--12 & $[88,76]$ & 4--5 & 4$^*$\\
+$[52,17]$ & 16--18 & 16--17 & $[57,29]$ & 12--14 & 12--13 & $[89,76]$ & 4--6 & 4--5$^*$\\
+$[67,17]$ & 24--25 & 24 & $[64,29]$ & 14--17 & 14--16 & $[228,85]$ & 44--67 & 44--66$^\dagger$\\
+$[68,17]$ & 24--26 & 24--25 & $[65,29]$ & 15--18 & 15--17 & $[229,85]$ & 44--68 & 44--67$^\dagger$\\
+$[32,18]$ & 6--7 & 6 & $[57,30]$ & 11--13 & 11--12 & $[229,86]$ & 44--67 & 44--66$^\dagger$\\
+$[33,18]$ & 7--8 & 7 & $[58,30]$ & 12--14 & 12--13 & $[230,86]$ & 44--68 & 44--67$^\dagger$\\
+$[33,19]$ & 6--7 & 6 & $[65,30]$ & 14--17 & 14--16 & $[214,87]$ & 38--59 & 38--58$^\dagger$\\
+$[34,19]$ & 7--8 & 7 & $[66,30]$ & 15--18 & 15--17 & $[215,87]$ & 38--60 & 38--59$^\dagger$\\
+$[34,20]$ & 6--7 & 6 & $[58,31]$ & 11--13 & 11--12 & $[215,88]$ & 38--59 & 38--58$^\dagger$\\
+$[35,20]$ & 7--8 & 7 & $[59,31]$ & 12--14 & 12--13 & $[216,88]$ & 38--60 & 38--59$^\dagger$\\
+$[35,21]$ & 6--7 & 6 & $[59,32]$ & 11--13 & 11--12 & $[253,238]$ & 4--5 & 4$^*$\\
+$[36,21]$ & 7--8 & 7 & $[60,32]$ & 12--14 & 12--13 & $[254,238]$ & 5--6 & 5$^*$\\
+$[36,22]$ & 6--7 & 6 & $[48,33]$ & 6--7 & 6 & & &\\
+$[37,22]$ & 7--8 & 7 & $[49,33]$ & 6--8 & 6--7 & & &\\
+\end{longtable}
+}
+
+\section{Codes over larger fields}\label{secmaruta}
+
+Maruta's tables~\cite{Maruta} give $n_q(3,d)$ for $q\le 9$, $n_q(4,d)$ for $q\in\{3,4,5,7,8,9\}$, $n_q(5,d)$ for $q\in\{3,4,5\}$ and $n_3(6,d)$, partly as intervals. Every lower bound $n_q(k,d)\ge m$ in~\cite{Maruta} means that there is no $[m-1,k,d]_q$ code. For $n_5(4,82)$, the list of exceptions on the index page of~\cite{Maruta} is not consistent with the note below it, which says that there is no $[104,4,82]_5$ code. The nonexistence of $[104,4,82]_5$ codes is proved in~\cite{KurzLandjevRousseva}, and we use it.
+
+\begin{Thm}\label{thmmaruta}
+Applying \autoref{lemrules} to the bounds of~\cite{codetables} and the values of~\cite{Maruta} improves the upper bounds of~\cite{codetables} as stated in \autoref{tabsummary} (and in the list in the repository). This yields the following exact values $d_q(n,k)$, written as $[n,k]$: value. Entries marked $^\dagger$ follow from~\cite{codetables} by Construction~$Y_1$ alone.
+\begin{description}
+\item[$q=3$:] $[75,6]$: 47, $[77,6]$: 48, $[78,6]$: 49, $[79,6]$: 50, $[102,6]$: 65, $[104,6]$: 66, $[132,6]$: 85, $[133,6]$: 86, $[135,6]$: 87, $[153,6]$: 99, $[198,6]$: 129, $[199,6]$: 130, $[200,6]$: 131, $[202,6]$: 132, $[226,6]$: 148, $[227,6]$: 149, $[233,6]$: 153, $[234,6]$: 154, $[222,7]$: 144.
+\item[$q=4$:] $[44,5]$: 30, $[65,5]$: 46, $[66,5]$: 47, $[81,5]$: 58, $[82,5]$: 59, $[84,5]$: 60, $[85,5]$: 61, $[100,5]$: 72, $[101,5]$: 73, $[186,5]$: 137, $[238,5]$: 176, $[165,6]$: 120, $[250,6]$: 184, $[255,6]$: 188.
+\item[$q=5$:] $[41,4]$: 30, $[42,4]$: 31, $[47,4]$: 35, $[48,4]$: 36, $[104,4]$: 81, $[16,5]$: 9, $[21,5]$: 13, $[22,5]$: 14, $[40,5]$: 29, $[42,5]$: 30, $[43,5]$: 31, $[48,5]$: 35, $[49,5]$: 36, $[98,5]$: 75, $[104,5]$: 80, $[17,6]$: 9, $[22,6]$: 13, $[23,6]$: 14, $[62,6]$: 45, $[18,7]$: 9, $[23,7]$: 13, $[24,7]$: 14, $[19,8]$: 9, $[24,8]$: 13, $[25,8]$: 14, $[20,9]$: 9, $[25,9]$: 13, $[26,9]$: 14, $[21,10]$: 9, $[21,11]$: 8, $[122,117]$: 3, $[123,118]$: 3.
+\item[$q=7$:] $[23,4]$: 17, $[67,4]$: 55, $[82,4]$: 68, $[89,4]$: 74, $[90,4]$: 75, $[95,4]$: 79, $[96,4]$: 80, $[97,4]$: 81, $[24,5]$: 17, $[26,19]$: 6, $[51,47]$: 3$^\dagger$, $[52,48]$: 3$^\dagger$, $[53,49]$: 3$^\dagger$, $[54,50]$: 3$^\dagger$, $[55,51]$: 3$^\dagger$, $[56,52]$: 3$^\dagger$, $[57,53]$: 3$^\dagger$, $[58,54]$: 3$^\dagger$.
+\item[$q=8$:] $[110,4]$: 94.
+\item[$q=9$:] $[18,3]$: 14, $[19,3]$: 15, $[20,3]$: 16, $[21,3]$: 17, $[29,3]$: 24, $[30,3]$: 25, $[31,3]$: 26, $[56,3]$: 48, $[57,3]$: 49, $[58,3]$: 50, $[59,3]$: 51, $[60,3]$: 52, $[61,3]$: 53, $[66,3]$: 57, $[67,3]$: 58, $[68,3]$: 59, $[69,3]$: 60, $[70,3]$: 61, $[71,3]$: 62, $[30,4]$: 24, $[31,4]$: 25, $[32,4]$: 26, $[57,4]$: 48, $[58,4]$: 49, $[67,4]$: 57, $[68,4]$: 58, $[69,4]$: 59, $[70,4]$: 60, $[71,4]$: 61, $[72,4]$: 62.
+\end{description}
+\end{Thm}
+
+For example, there is no $[18,3,15]_9$ code since an arc in $\mathrm{PG}(2,9)$ meeting every line in at most $3$ points has at most $17$ points, but~\cite{codetables} lists $14\le d_9(18,3)\le 15$ (see also~\cite{Feulner}). Conversely, \cite{Maruta} gives $n_4(5,101)=138$, so there is a $[138,5,101]_4$ code, whereas~\cite{codetables} lists $\mathrm{lb}_4(138,5)=100$. We could not find a source for this code. This is the only lower bound of~\cite{codetables} that improves.
+
+\section{Linear programming}\label{seclp}
+
+Let $C$ be an $[n,k,d]_q$ code, and let $A_w$ and $B_w$ be the numbers of words of weight $w$ in $C$ and in $C^\perp$ respectively. By the MacWilliams identities,
+\[q^kB_j=\sum_{w=0}^nA_wK_j(w)\qquad(0\le j\le n),\qquad K_j(w)=\sum_{i=0}^j(-1)^i(q-1)^{j-i}\binom{w}{i}\binom{n-w}{j-i}.\]
+Hence, $A_0=1$, $\sum_wA_w=q^k$, $A_w\ge 0$ and $\sum_wA_wK_j(w)\ge 0$ for all $j$. If these linear conditions together with further valid linear conditions have no real solution, then there is no $[n,k,d]_q$ code. Following Brouwer~\cite{BrouwerLP}, we add the following conditions:
+\begin{enumerate}[(a)]
+\item\label{lpa} $A_w=0$ for $1\le w<d$, and for odd $w$ if $q=2$ and $d$ is even (by \autoref{lemrules}\ref{punct} and \ref{parity} we may assume that $C$ is even).
+\item\label{lpb} $A_w=0$ if $(q-1)w<qd$ and there is no $[n-w,k-1,d-w+\lceil w/q\rceil]_q$ code. Indeed, the argument in the proof of \autoref{lemrules}\ref{res} shows that deleting the support of a word of weight $w$ yields such a code.
+\item\label{lpc} $B_j=0$ for $1\le j\le k$ if there is no $[n-j,k-j+1,d]_q$ code (\autoref{lemrules}\ref{Y1}).
+\item\label{lpd} $A_w\le A_q(n,d,w)$, where $A_q(n,d,w)$ is an upper bound on the size of a code of length $n$, constant weight $w$ and minimum distance $d$. Similarly, $B_j\le A_q(n,d',j)$ if \ref{lpc} shows that $C^\perp$ has minimum distance at least $d'$. We use the recursion $A_q(n,d,w)\le\lfloor n(q-1)A_q(n-1,d,w-1)/w\rfloor$, and for $q=2$ also the recursion obtained by complementation and the following estimates (see~\cite{Johnson71}). Let $q=2$, let $d=2\delta$ (otherwise replace $d$ by $d+1$) and $\lambda:=w-\delta$. Then the supports of $R$ binary words of weight $w$ and pairwise distance at least $d$ intersect pairwise in at most $\lambda$ elements. If $c_i$ is the number of these words with nonzero $i$-th coordinate, then $\sum_ic_i=wR$ and $\sum_ic_i(c_i-1)\le R(R-1)\lambda$. Writing $wR=nm+u$ with $0\le u<n$, we obtain $(n-u)m^2+u(m+1)^2-wR\le R(R-1)\lambda$, and for $w^2>n\lambda$ this implies $R\le n(w-\lambda)/(w^2-n\lambda)$.
+\item\label{lpe} For $q=2$ and $d=2e$: the inequalities (1) and (2) of~\cite{BrouwerLP} on the numbers of words of weight at least $n-2e$, the bounds of~\cite[Proposition in Section~IV]{BrouwerLP} on the number of words of weight divisible by $4$, and $A_{n-e}\le s-1$, where $s$ is the smallest odd integer with $1\le n-se<d$. For the latter, note that the complements of the supports of the words of weight $n-e$ are pairwise disjoint, so that the sum of $s$ such words has weight $n-se$.
+\item\label{lpf} For $q=2$: the bounds of Johnson~\cite{Johnson62,Johnson71}, including the sharpening of Brouwer and Tolhuizen~\cite{BrouwerTolhuizen}, as linear inequalities in $A_0,\ldots,A_n$. Johnson counts the points at distance less than $d$ from a code by means of the distance distribution of the code. For the linear code $C$ every codeword sees the distance distribution $A_0,\ldots,A_n$, and the counting is linear in it once the estimate $1/(1+t)\ge(2m-t)/(m(m+1))$ for integers $t\ge 0$ is used with a fixed integer $m\ge 1$.
+\end{enumerate}
+The conditions \ref{lpb}, \ref{lpc} and \ref{lpe} depend on bounds for shorter lengths. We treat the lengths $n=1,2,\ldots$ in increasing order and use only bounds that are already established. For every nonexistence result, the multipliers of a Farkas certificate are stored as exact rational numbers. The certificates and a program that checks all of them in exact arithmetic are available in the repository.
+
+\begin{Thm}\label{thmlp}
+There are no linear codes with the following parameters:
+\begin{description}
+\item[$q=2$:] $[58,19,20]$, $[62,19,22]$, $[73,26,23]$, $[74,30,22]$, $[82,15,34]$, $[94,48,22]$, $[98,16,41]$, $[102,16,43]$, $[114,58,26]$, $[117,53,30]$.
+\item[$q=3$:] $[39,18,15]$, $[46,12,24]$, $[49,27,15]$, $[50,24,18]$, $[58,8,35]$, $[59,28,21]$, $[61,27,23]$.
+\item[$q=4$:] $[58,27,24]$.
+\end{description}
+\end{Thm}
+\begin{proof}
+For each parameter set, the linear program described above has no solution, as shown by the certificates in the repository.
+\end{proof}
+
+The linear program also excludes $[29,5,22]_7$, $[29,24,5]_7$ and $[32,25,7]_8$. These results are missing in~\cite{codetables}, but they are contained in~\cite{MinT}, where they are derived from the linear programming bound for orthogonal arrays (for $[29,5,22]_7$ together with Construction~$Y_1$).
+
+Applying \autoref{lemrules} to the bounds of \autoref{thmbinary}, \autoref{thmmaruta}, \autoref{thmlp} and the three results for $q\in\{7,8\}$ just mentioned improves the entries in \autoref{tablp}. Besides these, the same method reproduces every upper bound of~\cite{codetables} in the range above, apart from $\mathrm{ub}_3(33,18)$ and $42$ bounds depending on it (see \autoref{remternary}; one of them is proved in \autoref{thmdual}). Here we also use the published results behind the entry pages of~\cite{codetables}, and the bound $d_3(24,8)\le 11$ of \autoref{propternary}.
+
+{\small
+\begin{longtable}{cccc@{\hspace{2em}}cccc@{\hspace{2em}}cccc}
+\caption{Further improved entries: $q$, $[n,k]$, the bounds of~\cite{codetables} and the new bounds.}\label{tablp}\\
+\toprule
+$q$&$[n,k]$&\cite{codetables}&new&$q$&$[n,k]$&\cite{codetables}&new&$q$&$[n,k]$&\cite{codetables}&new\\
+\midrule
+\endfirsthead
+\toprule
+$q$&$[n,k]$&\cite{codetables}&new&$q$&$[n,k]$&\cite{codetables}&new&$q$&$[n,k]$&\cite{codetables}&new\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+2 & $[57,19]$ & 16--19 & 16--18 & 2 & $[98,16]$ & 36--41 & 36--40 & 3 & $[59,28]$ & 18--21 & 18--20\\
+2 & $[58,19]$ & 16--20 & 16--19 & 2 & $[99,16]$ & 37--42 & 37--41 & 3 & $[60,29]$ & 18--21 & 18--20\\
+2 & $[58,20]$ & 16--19 & 16--18 & 2 & $[102,16]$ & 40--43 & 40--42 & 3 & $[61,27]$ & 18--23 & 18--22\\
+2 & $[59,20]$ & 16--20 & 16--19 & 2 & $[103,16]$ & 40--44 & 40--43 & 3 & $[62,28]$ & 18--23 & 18--22\\
+2 & $[61,19]$ & 18--21 & 18--20 & 2 & $[113,58]$ & 18--25 & 18--24 & 3 & $[63,29]$ & 18--23 & 18--22\\
+2 & $[62,19]$ & 19--22 & 19--21 & 2 & $[114,58]$ & 19--26 & 19--25 & 4 & $[58,27]$ & 18--24 & 18--23\\
+2 & $[62,20]$ & 18--21 & 18--20 & 2 & $[116,53]$ & 21--29 & 21--28 & 4 & $[59,28]$ & 18--24 & 18--23\\
+2 & $[63,20]$ & 18--22 & 18--21 & 2 & $[117,53]$ & 22--30 & 22--29 & 7 & $[29,5]$ & 21--22 & 21\\
+2 & $[73,26]$ & 20--23 & 20--22 & 3 & $[39,18]$ & 12--15 & 12--14 & 7 & $[29,24]$ & 4--5 & 4\\
+2 & $[73,30]$ & 16--21 & 16--20 & 3 & $[40,19]$ & 12--15 & 12--14 & 7 & $[30,5]$ & 22--23 & 22\\
+2 & $[74,26]$ & 20--24 & 20--23 & 3 & $[41,20]$ & 12--15 & 12--14 & 7 & $[30,6]$ & 20--22 & 20--21\\
+2 & $[74,27]$ & 20--23 & 20--22 & 3 & $[46,12]$ & 21--24 & 21--23 & 7 & $[30,24]$ & 5--6 & 5\\
+2 & $[74,30]$ & 17--22 & 17--21 & 3 & $[49,27]$ & 10--15 & 10--14 & 7 & $[30,25]$ & 4--5 & 4\\
+2 & $[75,27]$ & 20--24 & 20--23 & 3 & $[50,24]$ & 15--18 & 15--17 & 7 & $[31,6]$ & 21--23 & 21--22\\
+2 & $[81,15]$ & 32--33 & 32 & 3 & $[51,25]$ & 15--18 & 15--17 & 7 & $[31,25]$ & 5--6 & 5\\
+2 & $[82,15]$ & 32--34 & 32--33 & 3 & $[52,26]$ & 15--18 & 15--17 & 8 & $[32,25]$ & 6--7 & 6\\
+2 & $[93,48]$ & 14--21 & 14--20 & 3 & $[53,27]$ & 14--18 & 14--17 &  & & & \\
+2 & $[94,48]$ & 15--22 & 15--21 & 3 & $[58,8]$ & 33--35 & 33--34 &  & & & \\
+\end{longtable}
+}
+
+\section{Larger lengths}\label{seclarge}
+
+Beyond the ranges of \autoref{seclp}, many upper bounds of~\cite{MinT} are missing in~\cite{codetables}. They are derived from the linear programming bound for orthogonal arrays. For instance, \cite{MinT} gives $d_8(35,30)\le 4$ and $d_3(151,89)\le 36$, whereas~\cite{codetables} displays $5$ and $39$. Applying \autoref{lemrules} to the upper bounds of~\cite{MinT}, the results of the previous sections and the published results behind the entry pages of~\cite{codetables} improves the following numbers of entries of~\cite{codetables}. For $q=2$, \cite{MinT} contains no upper bound beyond these.
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+$q$&3&4&5&7&8&9\\
+\midrule
+improved entries&6923&8024&2833&400&2515&2078\\
+exact values&0&5&37&2&6&8\\
+smallest length&77&92&41&55&35&37\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+We also applied the linear program of \autoref{seclp} to a part of the remaining entries of~\cite{codetables} beyond the ranges of \autoref{seclp}, selected by a floating point heuristic. For the conditions \ref{lpb} to \ref{lpd}, we used the upper bounds displayed in~\cite{codetables}, lowered by the results of the previous sections, except for the entries of \autoref{secunjust}, the bound $\mathrm{ub}_3(33,18)=9$ and the bounds derived from it. Moreover, every certificate may use the results of the certificates found before it.
+
+\begin{Thm}\label{thmlarge}
+There are no linear codes with the following parameters:
+\begin{description}\setlength{\emergencystretch}{3em}
+\item[$q=2$:] $[140,116,9]$, $[144,25,58]$, $[151,31,57]$, $[153,97,24]$, $[155,68,39]$, $[157,28,62]$, $[159,22,67]$, $[160,17,71]$, $[160,28,63]$, $[161,23,67]$, $[161,85,34]$, $[161,89,32]$, $[162,16,73]$, $[162,18,71]$, $[162,26,66]$, $[162,27,65]$, $[162,32,62]$, $[162,33,61]$, $[163,22,69]$, $[163,24,67]$, $[163,94,30]$, $[164,17,73]$, $[164,28,65]$, $[165,23,69]$, $[165,32,63]$, $[165,34,62]$, $[165,85,36]$, $[166,16,75]$, $[166,18,73]$, $[166,21,71]$, $[166,48,55]$, $[166,93,32]$.
+\item[$q=3$:] $[125,7,81]$.
+\item[$q=4$:] $[112,7,80]$, $[116,7,83]$.
+\item[$q=5$:] $[79,6,60]$, $[103,6,79]$, $[108,6,83]$.
+\item[$q=7$:] $[54,8,41]$, $[54,10,39]$, $[60,8,46]$.
+\item[$q=8$:] $[61,9,47]$, $[68,9,53]$.
+\item[$q=9$:] $[49,4,42]$.
+\end{description}
+\end{Thm}
+\begin{proof}
+For each parameter set, the linear program described above has no solution, as shown by the certificates in the repository.
+\end{proof}
+
+None of these results is contained in~\cite{codetables} or~\cite{MinT}. By \autoref{lemrules}, they improve $450$, $1$, $3$, $5$, $6$, $2$ and $9$ entries of both tables for $q=2,3,4,5,7,8,9$ respectively. This includes $d_2(140,116)=8$. Together with the further certificates of the same computation, which do not use~\cite{MinT}, we improve $450$, $1459$, $680$, $1845$, $104$, $935$ and $967$ entries of~\cite{codetables}, including $1$, $0$, $0$, $3$, $2$, $0$ and $3$ exact values. In particular, these certificates confirm a part of the improvements obtained from~\cite{MinT} above.
+
+\section{The dual code}\label{secdual}
+
+Let $C$ be an $[n,k,d]_q$ code with minimum distance $d$, and let $j$ be the minimum distance of $C^\perp$. Then $C^\perp$ is an $[n,n-k,j]_q$ code with dual code $C$. Hence, the conditions \ref{lpb} and \ref{lpc} of \autoref{seclp} hold with the roles of $C$ and $C^\perp$ interchanged: $B_i=0$ if $(q-1)i<qj$ and there is no $[n-i,n-k-1,j-i+\lceil i/q\rceil]_q$ code, and $A_w=0$ for $1\le w\le n-k$ if there is no $[n-w,n-k-w+1,j]_q$ code. Since $j$ is not known, we distinguish cases. By the Singleton bound, $j\le k+1$. Moreover, $j\le\mathrm{ub}_q(n,n-k)$, and if $j\le k$, then there is an $[n-j,k-j+1,d]_q$ code by \ref{lpc}. For every such $j$ we consider the linear program of \autoref{seclp} with the conditions \ref{lpa} to \ref{lpd} (where the bound for $B_i$ in \ref{lpd} is used with the minimum distance $j$), the two conditions above, $A_d\ge q-1$, $B_j\ge q-1$ and $B_i=0$ for $1\le i<j$. If none of these linear programs has a solution, then there is no $[n,k,d]_q$ code with minimum distance $d$. The multipliers of the Farkas certificates and a program that checks them in exact arithmetic are available in the repository.
+
+\begin{Thm}\label{thmdual}
+There are no linear codes with the following parameters:
+\begin{description}
+\item[$q=2$:] $[58,46,6]$.
+\item[$q=3$:] $[38,21,12]$.
+\item[$q=4$:] $[65,27,29]$.
+\item[$q=5$:] $[31,23,7]$, $[41,23,15]$, $[62,33,24]$, $[64,30,28]$, $[64,31,27]$, $[65,33,26]$, $[65,37,23]$, $[85,46,31]$.
+\end{description}
+In particular, $d_2(57,46)=4$, $d_2(58,46)=5$ and $d_5(31,23)=6$.
+\end{Thm}
+\begin{proof}
+In each case, a code with a larger minimum distance does not exist by~\cite{codetables} (for $[38,21,13]_3$ this does not depend on $\mathrm{ub}_3(33,18)=9$), and the linear programs described above have no solution, as shown by the certificates in the repository. We describe the first case. Let $C$ be a $[58,46,6]_2$ code. As in \ref{lpa} we may assume that $C$ is even. By~\cite{codetables}, there is no $[35,24,6]_2$ code, hence no $[58-i,47-i,6]_2$ code for $1\le i\le 23$ by \autoref{lemrules}\ref{short}. Now \ref{lpc} shows that $B_i=0$ for $1\le i\le 23$, that is, $j\ge 24$. For $i\in\{29,30,31,39\}$ we have $i<2j$, and the residual code of $C^\perp$ with respect to a word of weight $i$ would be a $[58-i,11,\ge 24-i+\lceil i/2\rceil]_2$ code, namely a $[29,11,\ge10]_2$, $[28,11,\ge9]_2$, $[27,11,\ge9]_2$ or $[19,11,\ge5]_2$ code. These codes do not exist by~\cite{codetables}. Hence, $B_i=0$ for these $i$ as well. Under these conditions the MacWilliams identities have no solution with $A_w\ge 0$ for even $w\ge 6$, $A_w=0$ for all other $w\ge 1$, and $B_i\ge 0$ for all $i$.
+
+The lower bounds $d_2(57,46)\ge 4$, $d_2(58,46)\ge 5$ and $d_5(31,23)\ge 6$ are given in~\cite{codetables}, and a $[57,46,5]_2$ code would yield a $[58,46,6]_2$ code by \autoref{lemrules}\ref{parity}.
+\end{proof}
+
+Both~\cite{codetables} and~\cite{MinT} list $4\le d_2(57,46)\le 5$, $5\le d_2(58,46)\le 6$ and $6\le d_5(31,23)\le 7$. The binary case also follows from the nonexistence of $[48,37,5]_2$ codes~\cite{Grauman}: shortening a $[57,46,5]_2$ code nine times would give a $[48,37,\ge 5]_2$ code. The proof in~\cite{Grauman} is based on Sidon sets and extensive computations, and the linear program above gives an independent proof of this special case.
+
+The bound $d_3(38,21)\le 11$ is one of the $42$ bounds that~\cite{codetables} derives from $\mathrm{ub}_3(33,18)=9$ (see \autoref{remternary}). The certificate for $[38,21,12]_3$ does not use this value. It uses \autoref{propternary}, which gives $j\ge 15$, and $\mathrm{ub}_3(38,17)=15$.
+
+We applied these linear programs to all entries of~\cite{codetables} with $\mathrm{lb}_q(n,k)<\mathrm{ub}_q(n,k)$ for $q=2$ and $n\le 128$, for $q=3$ and $n\le 113$, for $q=4$ and $n\le 111$, for $q=5$ and $n\le 106$, for $q=8$ and $n\le 82$, and for $q\in\{7,9\}$ and $n\le 50$. Here $\mathrm{ub}_q(n,k)$ and the bounds in the conditions are those established in the previous sections, without the bounds of~\cite{MinT} and without $\mathrm{ub}_3(33,18)=9$. Every certificate may also use the results of the certificates found before it. Apart from \autoref{thmdual}, this excludes $70$ further parameter sets, for instance $[41,18,20]_5$, $[35,30,5]_8$ and $[37,30,7]_9$. These $70$ results are contained in~\cite{MinT}. By \autoref{lemrules}, the results of this section improve $707$ entries of~\cite{codetables}, namely $2$, $31$, $6$, $600$, $65$ and $3$ entries for $q=2,3,4,5,8,9$ respectively, including $10$ exact values. Sixteen of them are also better than~\cite{MinT}: the three exact values of \autoref{thmdual}, $d_4(65,27)\le 28$, and $d_5(n,k)\le u$ for the following entries, written as $[n,k]$: $u$: $[32,23]$: 7, $[41,23]$: 14, $[62,33]$: 23, $[64,30]$: 27, $[64,31]$: 26, $[65,32]$: 26, $[65,33]$: 25, $[65,37]$: 22, $[66,33]$: 26, $[85,46]$: 30, $[86,47]$: 30, $[87,48]$: 30. In each of these entries, \cite{codetables} lists the upper bound $u+1$. The values $d_2(57,46)=4$ and $d_2(58,46)=5$ also follow from~\cite{Grauman}. Of the $707$ entries, $47$ are also improved by the computation of \autoref{seclarge} and counted there. The other $660$ entries are counted in \autoref{tabsummary}.
+
+\section{Two ternary entries}\label{secternary}
+
+\begin{Prop}\label{propternary}
+There is no ternary linear $[24,8,12]$ code. In particular, $d_3(24,8)=11$.
+\end{Prop}
+\begin{proof}
+Let $C$ be a $[24,8,12]_3$ code, and let $i$ be a coordinate such that not all words of $C$ vanish at $i$. Deleting the $i$-th coordinate from the words of $C$ vanishing at $i$ gives a $[23,7,\ge12]_3$ code $C'$. Since $\sum_{j=0}^{6}\lceil 13/3^j\rceil=24>23$, the Griesmer bound shows that $C'$ has minimum distance $12$. By Bouyukliev and Simonis~\cite[Theorem~14]{BouyuklievSimonis}, a $[23,7,12]_3$ code is unique up to monomial equivalence, and its weight enumerator is $1+472z^{12}+1020z^{15}+668z^{18}+26z^{21}$. After a monomial transformation we may assume that $i=24$ and that $C$ is spanned by $C'\times\{0\}$ and a word $(v,1)$. For $x\in C'$ and $t\in\FF_3^\times$ we have
+\[\wt\bigl(t(v,1)+(x,0)\bigr)=1+\wt(v+t^{-1}x)\ge 12.\]
+Hence, $\wt(v+x)\ge 11$ for all $x\in C'$, that is, $C'$ has covering radius at least $11$.
+
+On the other hand, the $[23,7,12]_3$ code stored in~\cite{codetables} has the weight enumerator above, and a breadth-first search over the $3^{16}$ syndromes gives the coset leader weight distribution (for the weights $0,\ldots,10$)
+\[1,\ 46,\ 1012,\ 14168,\ 141680,\ 1076768,\ 6243272,\ 21143892,\ 14297042,\ 128570,\ 270.\]
+So its covering radius is $10$, a contradiction (see the script \texttt{src/no\_24\_8\_12\_ternary.py} in the repository). A $[24,8,11]_3$ code exists by~\cite{codetables}.
+\end{proof}
+
+The entry page of~\cite{codetables} for $[24,8]_3$ gives ``BS'' as the source of $\mathrm{ub}_3(24,8)=11$, without a reference.
+
+\begin{Rem}\label{remternary}
+The entry page of~\cite{codetables} for $[33,18]_3$ gives ``LP'' as the source of $\mathrm{ub}_3(33,18)=9$. We could not verify this bound. The linear program of \autoref{seclp} for $[33,18,10]_3$ has a solution, even if one adds $B_j=0$ for $1\le j\le 11$. This remains true if the conditions \ref{lpb} and \ref{lpc} use the bounds displayed in~\cite{codetables} wherever these are smaller than the established bounds, and the solutions have been checked in exact arithmetic. The $42$ further bounds $\mathrm{ub}_3(n,k)$ with $n\le 64$ that are derived from $\mathrm{ub}_3(33,18)=9$ include $\mathrm{ub}_3(34,18)=10$, $\mathrm{ub}_3(34,19)=9$ and $\mathrm{ub}_3(35,19)=10$. The constructions of $[33,18,9]_3$ and $[33,17,10]_3$ codes in~\cite{codetables} start from the $[36,18,12]_3$ code stored there. For $240$ random choices of a coordinate to shorten and two coordinates to puncture, the resulting $[33,17,10]_3$ code has covering radius $9$, so it is not contained in a $[33,18,10]_3$ code. Moreover, an exhaustive computer search shows that no $[33,18,10]_3$ code is invariant under the simultaneous cyclic shift, or under the simultaneous negacyclic shift, of three blocks of $11$ coordinates. Such a code is a submodule of $R^3$ with $R=\FF_3[x]/(x^{11}\mp1)\cong\FF_3\times\FF_{3^5}\times\FF_{3^5}$, and the dimension $18$ forces its three components to have dimensions $3$, $b$ and $c$ over $\FF_3$, $\FF_{3^5}$ and $\FF_{3^5}$ with $b+c=3$. Up to equivalence, this leaves about $9.3\cdot10^6$ codes for each sign.
+\end{Rem}
+
+\section{Unjustified entries}\label{secunjust}
+
+For the twelve entries $(q,n,k)$ in \autoref{tabunjust}, the upper bound shown in~\cite{codetables} is smaller than the bound derived on the corresponding entry page. These smaller values are not closed under \autoref{lemrules}. For $q=3$ they are correct by \autoref{propunjust} below. For the nine entries with $q\in\{4,5,9\}$ we could not find a justification. If they are correct, they imply $150$, $812$ and $530$ further improvements for $q=4,5,9$ respectively. In all computations above we replaced the twelve displayed values by the derived values.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc@{\hspace{3em}}cccc}
+\toprule
+$q$&$[n,k]$&displayed&derived&$q$&$[n,k]$&displayed&derived\\
+\midrule
+3&$[131,65]$&40&41&5&$[87,43]$&32&35\\
+3&$[132,66]$&40&41&5&$[87,44]$&31&35\\
+3&$[168,35]$&84&85&5&$[88,43]$&33&36\\
+4&$[138,26]$&80&81&5&$[90,44]$&33&37\\
+5&$[87,42]$&33&36&9&$[93,10]$&73&75\\
+9&$[97,13]$&74&76&9&$[101,10]$&80&81\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds displayed in~\cite{codetables} and derived on the entry pages}\label{tabunjust}
+\end{table}
+
+\begin{Prop}\label{propunjust}
+There are no ternary linear codes with parameters $[128,62,41]$ and $[168,35,85]$. In particular, $d_3(n,n-66)\le 40$ for $128\le n\le 132$ and $d_3(168,35)\le 84$.
+\end{Prop}
+\begin{proof}
+For both parameter sets, the MacWilliams inequalities of \autoref{seclp} together with $A_w=0$ for $1\le w<d$ have no solution, as shown by exact certificates. Since $d_3(n,n-66)\le d_3(n-1,n-67)$ by \autoref{lemrules}\ref{short}, the first claim follows from $d_3(128,62)\le 40$.
+\end{proof}
+
+The nonexistence of $[128,62,41]_3$ codes is also contained in~\cite{MinT}, where it is derived from the linear programming bound for orthogonal arrays, whereas~\cite{codetables} displays $\mathrm{ub}_3(n,n-66)=41$ for $128\le n\le 130$. For $[168,35]_3$, \cite{MinT} gives the upper bound $86$. Applying \autoref{lemrules} to \autoref{propunjust} improves $113$ further entries of~\cite{codetables} for $q=3$.
+
+For the remaining nine entries, the linear program of \autoref{seclp} has a solution for $[n,k,u+1]_q$, where $u$ is the displayed value. Again, this remains true if the conditions \ref{lpb} to \ref{lpd} use the bounds displayed in~\cite{codetables} wherever these are smaller, and the solutions have been checked in exact arithmetic. Already without the conditions \ref{lpb} to \ref{lpd}, it yields $d_5(87,42)\le 35$, $d_5(87,44)\le 34$, $d_5(88,43)\le 35$, $d_5(90,44)\le 36$, $d_9(93,10)\le 74$ and $d_9(97,13)\le 75$, which are also the upper bounds in~\cite{MinT}. Applying \autoref{lemrules} to these bounds improves $33$ and $18$ further entries of~\cite{codetables} for $q=5$ and $q=9$ respectively. For $[87,43]_5$, $[101,10]_9$ and $[138,26]_4$, neither the linear program nor~\cite{MinT} improves the derived bound.
+
+For $q\ge3$, the upper bounds of~\cite{codetables} differ from those of the database of best known linear codes in Magma V2.25 (data from June 2017) in exactly eleven entries: $[124,17]_9$ (see \autoref{secrules}) and the ten entries of \autoref{tabunjust} other than $[168,35]_3$ and $[138,26]_4$. In these ten entries, Magma has the derived values, and~\cite{codetables} stores a code that was added later (on 2017-12-11 for $q=9$, on 2024-07-10 for $q=5$ and on 2026-04-26 for $q=3$). For $[168,35]_3$ and $[138,26]_4$, Magma has the displayed values. For $q=5$ and $q=9$, the eight displayed values coincide with the upper bounds displayed in~\cite{codetables} for the same $[n,k]$ over $\FF_4$ and $\FF_8$ respectively, for instance $\mathrm{ub}_4(87,44)=31$ and $\mathrm{ub}_8(93,10)=73$. Upper bounds for $q=4$ and $q=8$ do not carry over to $q=5$ and $q=9$: the doubly extended Reed--Solomon codes show $d_5(6,2)=5$ and $d_9(10,2)=9$, whereas the Griesmer bound gives $d_4(6,2)\le 4$ and $d_8(10,2)\le 8$.
+
+The lower bounds of~\cite{codetables} also differ from those of Brouwer's database in some places. For instance, \cite{MinT} lists $\mathrm{lb}_3(56,19)=\mathrm{lb}_3(57,20)=20$, $\mathrm{lb}_3(61,15)=26$ and $\mathrm{lb}_3(62,11)=32$, based on codes labeled ``DaH'' in Brouwer's database, whereas~\cite{codetables} lists $19$, $19$, $25$ and $31$. The entry pages of~\cite{codetables} also give the larger values in the derivation from Brouwer's table, with the source ``DaH'' (preprints of Daskalov and Hristov from 2001 and e-mails from 2002 and 2003), but they store codes with the smaller minimum distances. The database of Magma V2.25 has the same lower bounds as~\cite{codetables}, and the published paper~\cite{DaskalovHristov03} contains no codes with these parameters.
+
+\section*{Acknowledgment}
+This paper was written by the AI model Claude Opus~5.5 (Anthropic) at the request of Benjamin Sambale.
+
+\begin{thebibliography}{10}
+
+\bibitem{BouyuklievJacobsson}
+I. Bouyukliev and E. Jacobsson, \textit{Results on binary linear codes with
+  minimum distance 8 and 10}, IEEE Trans. Inform. Theory \textbf{57} (2011),
+  6089--6093.
+
+\bibitem{BouyuklievSimonis}
+I. Bouyukliev and J. Simonis, \textit{Some new results for optimal ternary
+  linear codes}, IEEE Trans. Inform. Theory \textbf{48} (2002), 981--985.
+
+\bibitem{BouyuklievaBouyukliev}
+S. Bouyuklieva and I. Bouyukliev, \textit{Classification of linear codes by
+  extending their residuals}, in: Mathematical Software -- ICMS 2020, 173--180,
+  Lecture Notes in Comput. Sci., Vol. 12097, Springer, Cham, 2020.
+
+\bibitem{BrouwerLP}
+A.~E. Brouwer, \textit{The linear programming bound for binary linear codes},
+  IEEE Trans. Inform. Theory \textbf{39} (1993), 677--680.
+
+\bibitem{BrouwerTolhuizen}
+A.~E. Brouwer and L.~M. G.~M. Tolhuizen, \textit{A sharpening of the {J}ohnson
+  bound for binary linear codes and the nonexistence of linear codes with
+  {P}reparata parameters}, Des. Codes Cryptogr. \textbf{3} (1993), 95--98.
+
+\bibitem{CzerwinskiPott}
+I. Czerwinski and A. Pott, \textit{Sidon sets, sum-free sets and linear codes},
+  Adv. Math. Commun. \textbf{18} (2024), 549--566.
+
+\bibitem{DaskalovHristov03}
+R. Daskalov and P. Hristov, \textit{New quasi-twisted degenerate ternary linear
+  codes}, IEEE Trans. Inform. Theory \textbf{49} (2003), 2259--2263.
+
+\bibitem{Feulner}
+T. Feulner, \textit{Classification and nonexistence results for linear codes
+  with prescribed minimum distances}, Des. Codes Cryptogr. \textbf{70} (2014),
+  127--138.
+
+\bibitem{codetables}
+M. Grassl, \textit{Bounds on the minimum distance of linear codes and quantum
+  codes}, \url{http://www.codetables.de}.
+
+\bibitem{Grauman}
+V. Grauman, \textit{Sidon sets in {$\mathbb{F}_2^{11}$} and the nonexistence of
+  a binary {$[48,37,5]$} code},
+  \href{https://doi.org/10.5281/zenodo.25024283}{doi:10.5281/zenodo.25024283}.
+
+\bibitem{Johnson62}
+S.~M. Johnson, \textit{A new upper bound for error-correcting codes}, IRE
+  Trans. Inform. Theory \textbf{8} (1962), 203--207.
+
+\bibitem{Johnson71}
+S.~M. Johnson, \textit{On upper bounds for unrestricted binary-error-correcting
+  codes}, IEEE Trans. Inform. Theory \textbf{17} (1971), 466--478.
+
+\bibitem{Kurz46}
+S. Kurz, \textit{The {$[46,9,20]_2$} code is unique}, Adv. Math. Commun.
+  \textbf{15} (2021), 415--422.
+
+\bibitem{KurzSO}
+S. Kurz, \textit{Optimal self-orthogonal binary linear codes},
+  \href{https://arxiv.org/abs/2610.39870v2}{arXiv:2610.39870v2}.
+
+\bibitem{KurzLandjevRousseva}
+S. Kurz, I. Landjev and A. Rousseva, \textit{Classification of {$3 \bmod 5$}
+  arcs in {$\mathrm{PG}(3,5)$}}, Adv. Math. Commun. \textbf{17} (2023),
+  172--206.
+
+\bibitem{Maruta}
+T. Maruta, \textit{Griesmer bound},
+  \url{http://mars39.lomo.jp/opu/griesmer.htm}.
+
+\bibitem{MinT}
+R. Sch{\"u}rer and W.~C. Schmid, \textit{{MinT}---the database of optimal net,
+  code, {OA}, and {OOA} parameters}, \url{http://mint.sbg.ac.at}.
+
+\bibitem{TangFan}
+Z. Tang and X. Fan, \textit{There is no binary linear {$[65,9,29]$} code},
+  \href{https://arxiv.org/abs/2611.24997v1}{arXiv:2611.24997v1}.
+
+\bibitem{Thornburgh}
+D. Thornburgh, \textit{A new upper bound for {S}idon sets in
+  {$\mathbb{F}_2^{4k+3}$}},
+  \href{https://arxiv.org/abs/2609.27731v1}{arXiv:2609.27731v1}.
+
+\bibitem{TjhaiTomlinsonGrassl}
+C.~J. Tjhai, M. Tomlinson and M. Grassl, \textit{There is no binary
+  {$[35,10,13]$} code}, IEEE Trans. Inform. Theory \textbf{57} (2011),
+  6094--6096.
+
+\end{thebibliography}
+
+\end{document}
