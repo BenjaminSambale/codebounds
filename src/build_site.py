@@ -42,6 +42,11 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-20', 'V. Grauman showed that there are no \\([48,37,5]_2\\) and \\([85,73,5]_2\\) codes '
+     '(<a href="https://doi.org/10.5281/zenodo.25024283">preprint</a>). Together with \\(d_2(84,12) \\le 36\\) and '
+     'Construction \\(Y_1\\), this shows that there is no \\([84,72,5]_2\\) code, so a Sidon set in \\(\\mathbb{F}_2^{12}\\) '
+     'has at most 84 elements. These results improve 28 further entries for \\(q = 2\\), and 23 of them become exact values. '
+     'They also give \\(d_2(57,46) = 4\\) and \\(d_2(58,46) = 5\\), independently of the linear program.', ''),
     ('2026-12-13', 'There are no \\([58,46,6]_2\\), \\([38,21,12]_3\\) and \\([31,23,7]_5\\) codes, by linear programming '
      'with a case distinction on the minimum distance of the dual code. Hence \\(d_2(57,46) = 4\\), \\(d_2(58,46) = 5\\), '
      '\\(d_5(31,23) = 6\\) and \\(d_5(32,23) \\le 7\\), and the upper bound \\(d_3(38,21) \\le 11\\) is now proved here.',

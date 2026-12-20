@@ -1119,8 +1119,8 @@ q,n,k,codetables_lb,codetables_ub,new_ub,closed,basis
 9,97,70,14,25,24,no,Maruta tables
 9,98,70,15,26,25,no,Maruta tables
 9,99,70,15,27,26,no,Maruta tables
-2,57,46,4,5,4,yes,dual distance LP (lp_dual)
-2,58,46,5,6,5,yes,dual distance LP (lp_dual)
+2,57,46,4,5,4,yes,needs 2026 preprints
+2,58,46,5,6,5,yes,needs 2026 preprints
 3,38,21,9,11,11,no,dual distance LP (lp_dual)
 3,77,47,13,19,18,no,dual distance LP (lp_dual)
 3,86,47,16,25,24,no,dual distance LP (lp_dual)
@@ -1773,3 +1773,31 @@ q,n,k,codetables_lb,codetables_ub,new_ub,closed,basis
 9,37,30,6,7,6,yes,dual distance LP (lp_dual)
 9,38,31,6,7,6,yes,dual distance LP (lp_dual)
 9,39,32,6,7,6,yes,dual distance LP (lp_dual)
+2,48,37,4,5,4,yes,needs 2026 preprints
+2,49,37,5,6,5,yes,needs 2026 preprints
+2,49,38,4,5,4,yes,needs 2026 preprints
+2,50,38,5,6,5,yes,needs 2026 preprints
+2,50,39,4,5,4,yes,needs 2026 preprints
+2,51,39,5,6,5,yes,needs 2026 preprints
+2,51,40,4,5,4,yes,needs 2026 preprints
+2,52,40,5,6,5,yes,needs 2026 preprints
+2,52,41,4,5,4,yes,needs 2026 preprints
+2,53,41,5,6,5,yes,needs 2026 preprints
+2,53,42,4,5,4,yes,needs 2026 preprints
+2,54,42,5,6,5,yes,needs 2026 preprints
+2,54,43,4,5,4,yes,needs 2026 preprints
+2,55,43,5,6,5,yes,needs 2026 preprints
+2,55,44,4,5,4,yes,needs 2026 preprints
+2,56,44,5,6,5,yes,needs 2026 preprints
+2,56,45,4,5,4,yes,needs 2026 preprints
+2,57,45,5,6,5,yes,needs 2026 preprints
+2,84,72,4,5,4,yes,needs 2026 preprints
+2,85,72,4,6,5,no,needs 2026 preprints
+2,85,73,4,5,4,yes,needs 2026 preprints
+2,86,73,4,6,5,no,needs 2026 preprints
+2,86,74,4,5,4,yes,needs 2026 preprints
+2,87,74,4,6,5,no,needs 2026 preprints
+2,87,75,4,5,4,yes,needs 2026 preprints
+2,88,75,4,6,5,no,needs 2026 preprints
+2,88,76,4,5,4,yes,needs 2026 preprints
+2,89,76,4,6,5,no,needs 2026 preprints

@@ -44,6 +44,7 @@ Used in `data/facts_literature.txt`.
 * Z. Tang, X. Fan, There is no binary linear [65,9,29] code, preprint, [arXiv:2611.24997v1](https://arxiv.org/abs/2611.24997v1)
 * S. Kurz, Optimal self-orthogonal binary linear codes, preprint, [arXiv:2610.39870v2](https://arxiv.org/abs/2610.39870v2) (nonexistence of [93,9,44]_2)
 * D. Thornburgh, A new upper bound for Sidon sets in F_2^{4k+3}, preprint, [arXiv:2609.27731v1](https://arxiv.org/abs/2609.27731v1) (nonexistence of [253,238,5]_2)
+* V. Grauman, Sidon sets in F_2^{11} and the nonexistence of a binary [48,37,5] code, preprint, [doi:10.5281/zenodo.25024283](https://doi.org/10.5281/zenodo.25024283) (nonexistence of [48,37,5]_2 and [85,73,5]_2)
 
 ## Further results used
 
