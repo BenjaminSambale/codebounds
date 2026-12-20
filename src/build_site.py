@@ -5,7 +5,7 @@ Usage: python3 src/build_site.py INDEPDIR   (from the repository root)
 Upper bounds: our own (src/independent.py, recomputed here from the facts and LP results found so far).
 Lower bounds: codetables.de for the time being (cache/codetables), marked as such.
 """
-import os, sys, re, json, glob, html, datetime
+import os, sys, re, json, glob, html, datetime, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from propagate import closure
 
@@ -30,9 +30,18 @@ def tex(t):
         t = t.replace('\0', f'\\({m}\\)', 1)
     return t
 
+def ref_sort_key(r):
+    """Surname of the first author (with particles, so 'M. van Eupen' is sorted under V), then the remaining
+    authors, the place of publication (which contains the year) and the title."""
+    authors, title, where = (r + [''] * 6)[2:5]
+    first = ' '.join(w for w in authors.split(',')[0].split() if not w.endswith('.'))
+    norm = lambda s: unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode().casefold()
+    return (norm(first), norm(authors), norm(where), norm(title))
+
 def load_refs():
     refs = {}
     rows = [l.rstrip('\n').split('\t') for l in open('data/references.tsv', encoding='utf-8')][1:]
+    rows.sort(key=ref_sort_key)
     for i, r in enumerate(rows, 1):
         key, status, authors, title, where, url = (r + [''] * 6)[:6]
         refs[key] = dict(num=i, status=status, authors=authors, title=title, where=where, url=url)
