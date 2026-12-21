@@ -253,7 +253,7 @@ function show(td) {
 def build(indep):
     os.makedirs('docs', exist_ok=True)
     open('docs/style.css', 'w').write(CSS)
-    rows_overview = []
+    rows_overview = []; notes = []; total_weaker = 0
     for q, nmax in FIELDS.items():
         ct, U, why, done, roots, UR = ours(q, indep, nmax)
         stat = {'better': 0, 'weaker': 0, 'unproven': 0, 'exact': 0, 'open': 0}
@@ -288,10 +288,22 @@ def build(indep):
                      f'<a href="{CT.format(q=q, n=n, k=k)}">construction</a>. Upper bound {best}: {ub_txt}.')
                 tds.append(f'<td class="{cls}" data-n="1" data-t="{html.escape(t)}">{iv(l, best)}</td>')
             trs.append(f'<tr><th>{n}</th>{"".join(tds)}</tr>')
+        key = ''.join(f'<span class="{c}">{txt}</span>' for c, txt, cnt in (
+            ('n', 'upper bound better than codetables.de', stat['better']),
+            ('c', 'upper bound taken from codetables.de, not yet reproduced', stat['weaker']),
+            ('x', 'smaller upper bound of codetables.de based on a presumably wrong bound', stat['unproven']),
+            ('e', 'exact', stat['exact'])) if cnt)
+        if stat['unproven']:
+            notes.append(f'For \\(q = {q}\\), codetables.de shows smaller upper bounds in {stat["unproven"]} entries. They follow '
+                         f'from {root_txt}, which is presumably wrong (see the news below); the table shows the bounds proved here.')
+        if stat['weaker']:
+            notes.append(f'For \\(q = {q}\\), the upper bound of codetables.de is not yet reproduced in {stat["weaker"]} entries; '
+                         'the table shows the bound of codetables.de there.')
+        total_weaker += stat['weaker']
         status = '' if done >= nmax else f' The upper bounds are being recomputed; so far up to \\(n = {done}\\), beyond that the bounds of codetables.de are shown.'
         body = f'''<h1>Bounds on \\(d_{q}(n,k)\\)</h1>
 <p>Rows: length \\(n\\), columns: dimension \\(k\\). An entry \\(a\\)&ndash;\\(b\\) means \\(a \\le d_{q}(n,k) \\le b\\). Move the mouse over an entry to see where the bounds come from; a click keeps the entry, a second click releases it.{status}</p>
-<p class="key"><span class="n">upper bound better than codetables.de</span><span class="c">upper bound taken from codetables.de, not yet reproduced</span><span class="x">codetables.de shows a smaller upper bound that is presumably wrong</span><span class="e">exact</span></p>
+<p class="key">{key}</p>
 <p id="info">&nbsp;</p>
 <div class="wrap"><table class="grid">
 <thead><tr><th>n\\k</th>{head}</tr></thead>
@@ -300,7 +312,7 @@ def build(indep):
 </tbody>
 </table></div>'''
         open(f'docs/q{q}.html', 'w').write(page(f'Bounds on d_{q}(n,k)', body, f'q{q}', SCRIPT))
-        rows_overview.append(f'<tr><td><a target="_self" href="q{q}.html">\\({q}\\)</a></td><td>\\(n \\le {nmax}\\)</td><td>{stat["exact"]}</td><td>{stat["open"]}</td><td>{stat["better"]}</td><td>{stat["weaker"]}</td><td>{stat["unproven"]}</td></tr>')
+        rows_overview.append(f'<tr><td><a target="_self" href="q{q}.html">\\({q}\\)</a></td><td>\\(n \\le {nmax}\\)</td><td>{stat["exact"]}</td><td>{stat["open"]}</td><td>{stat["better"]}</td></tr>')
     refs = ''.join(ref_item(r) for r in REFS.values())
     news = ''.join(f'<li>{d}: {t}' + (f' <a href="{u}">Certificates</a>.' if u else '') + '</li>' for d, t, u in NEWS)
     body = f'''<h1>Bounds on the minimum distance of linear codes</h1>
@@ -309,7 +321,7 @@ Its minimum distance \\(d\\) is the smallest Hamming distance between two distin
 in which two distinct elements of \\(C\\) differ. Since \\(C\\) is linear, \\(d\\) is also the smallest number of nonzero coordinates of a nonzero codeword.
 Such a code is called an \\([n,k,d]_q\\) code.
 Let \\(d_q(n,k)\\) be the largest \\(d\\) such that an \\([n,k,d]_q\\) code exists. These tables give lower and
-upper bounds for small parameters. Apart from the entries marked as not yet reproduced, every upper bound is proved here:
+upper bounds for small parameters. {"Apart from the entries marked as not yet reproduced, every" if total_weaker else "Every"} upper bound is proved here:
 by a published result, by linear programming with an exact certificate, or by an elementary construction from another entry.
 The lower bounds are taken from <a href="https://codetables.de">codetables.de</a> for the time being; an open database of
 the corresponding codes is planned.</p>
@@ -317,13 +329,14 @@ the corresponding codes is planned.</p>
 bounds go back to Brouwer's tables of 2007 without a derivation on the entry pages.
 <a href="http://mint.sbg.ac.at/table.php?i=c">MinT</a> covers fields of size up to 256.
 <a href="http://mars39.lomo.jp/opu/griesmer.htm">Maruta's tables</a> give the exact values of \\(n_q(k,d)\\), the smallest \\(n\\) such that an \\([n,k,d]_q\\) code exists, for small \\(k\\).
-Here every upper bound can be traced back through the scripts and data in the <a href="{REPO}">repository</a>, and every
+Here {"almost " if total_weaker else ""}every upper bound can be traced back through the scripts and data in the <a href="{REPO}">repository</a>, and every
 bound obtained by linear programming has a certificate that can be checked in exact arithmetic.</p>
 <p>All content of these pages was produced by Claude Opus 5.5 (Anthropic).</p>
 <table class="list">
-<tr><th>\\(q\\)</th><th>range</th><th>exact</th><th>open</th><th>upper bound better than codetables.de</th><th>not yet reproduced</th><th>upper bound of codetables.de presumably wrong</th></tr>
+<tr><th>\\(q\\)</th><th>range</th><th>exact</th><th>open</th><th>upper bound better than codetables.de</th></tr>
 {"".join(rows_overview)}
 </table>
+{"".join(f"<p>{x}</p>" for x in notes)}
 <h2>News</h2>
 <ul>{news}</ul>
 <h2>References</h2>

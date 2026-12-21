@@ -33,11 +33,11 @@ The upper bounds are computed from scratch. They come from
 
 propagated through elementary constructions (zero coordinate, subcode, shortening, puncturing, parity extension,
 residual code, construction $Y_1$).
-For a small number of entries the upper bound of [codetables.de](https://codetables.de) is not yet reproduced; the
-web pages show its bound there and mark the entry.
-Upper bounds of codetables.de that are presumably wrong are listed in `data/unproven_codetables.txt`
-(at present $d_3(33,18) \le 9$); in all entries whose displayed upper bound follows from
+Upper bounds of [codetables.de](https://codetables.de) that are presumably wrong are listed in
+`data/unproven_codetables.txt` (at present $d_3(33,18) \le 9$); in all entries whose displayed upper bound follows from
 such a value, the web pages show the bound proved here and mark the entry.
+Every other upper bound of codetables.de in the range of the tables is reproduced.
+(Should an upper bound of codetables.de not be reproduced, the web pages show it and mark the entry.)
 The lower bounds are taken from codetables.de for the time being.
 
 ## Layout
@@ -105,8 +105,7 @@ see `LICENSE`.
 The data in `data/`, `results/` and `paper/` and the generated web pages in `docs/` are dedicated to the public domain under
 CC0 1.0, see `LICENSE-CC0`, with the following exceptions:
 
-* The lower bounds, and the upper bounds of the entries marked as not yet reproduced, shown on the web pages are taken
-  from codetables.de and are not covered by this dedication. Please cite them as requested on
+* The lower bounds shown on the web pages are taken from codetables.de and are not covered by this dedication. Please cite them as requested on
   [codetables.de](https://codetables.de/citation.php): M. Grassl, Bounds on the minimum distance of linear codes and
   quantum codes, online available at http://www.codetables.de.
 * `docs/katex/` contains KaTeX 0.16.22, licensed under the MIT License, see `docs/katex/LICENSE`.
