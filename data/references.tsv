@@ -33,3 +33,4 @@ BT1993	journal	A. E. Brouwer, L. M. G. M. Tolhuizen	A sharpening of the Johnson 
 BS2002cr	journal	I. Bouyukliev, J. Simonis	Some new results for optimal ternary linear codes	IEEE Trans. Inform. Theory 48 (2002), 981-985, Theorem 14 (the [23,7,12]_3 code is unique), together with the covering radius computation in src/no_24_8_12_ternary.py	https://doi.org/10.1109/18.992814
 Maruta	web	T. Maruta	Griesmer bound (tables of n_q(k,d))	web page	http://mars39.lomo.jp/opu/griesmer.htm
 Grassl	web	M. Grassl	Bounds on the minimum distance of linear codes and quantum codes	web page	https://codetables.de
+Brouwer2026pc	personal communication	A. E. Brouwer		personal communication, December 2026	

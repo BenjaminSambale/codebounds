@@ -52,8 +52,8 @@ REFS = load_refs()
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
     ('2026-12-21', 'The upper bound \\(d_3(33,18) \\le 9\\) of codetables.de and MinT is attributed by both to an '
-     '&ldquo;LP&rdquo; entry in Brouwer\'s database, without a derivation, and none of our linear programs reproduces it. '
-     'We regard it as an error. '
+     '&ldquo;LP&rdquo; entry in Brouwer\'s database, without a derivation. None of our linear programs reproduces it, and '
+     'A.&nbsp;E.&nbsp;Brouwer could not confirm it from his records. We regard it as an error. '
      'The table for \\(q = 3\\) now shows the bounds proved here in this entry and in the 41 entries whose upper bound on '
      'codetables.de follows from it, marked in red.', ''),
     ('2026-12-20', 'V. Grauman showed that there are no \\([48,37,5]_2\\) and \\([85,73,5]_2\\) codes '
@@ -72,7 +72,8 @@ UNPUBLISHED = {'email': 'unpublished', 'preprint': 'preprint', 'report': 'techni
 def ref_item(r):
     t = f'<a href="{r["url"]}">{tex(r["title"])}</a>' if r['url'] else tex(r['title'])
     st = '' if r['status'] == 'journal' or r['status'] in r['where'] else f' ({UNPUBLISHED[r["status"]]})'
-    return f'<li id="ref-{r["num"]}">{html.escape(r["authors"])}, {t}, {tex(r["where"])}{st}.</li>'
+    title = f'{t}, ' if r['title'] else ''
+    return f'<li id="ref-{r["num"]}">{html.escape(r["authors"])}, {title}{tex(r["where"])}{st}.</li>'
 
 def cite(key):
     r = REFS[key]
@@ -159,10 +160,10 @@ def ours(q, indep, nmax):
     for line in open('data/unproven_codetables.txt'):
         f = line.split()
         if f and not f[0].startswith('#') and int(f[0]) == q:
-            roots.append((int(f[1]), int(f[2]), int(f[3])))
+            roots.append((int(f[1]), int(f[2]), int(f[3]), f[4] if len(f) > 4 else None))
     UR = U
     if roots:
-        _, UR, _, _ = closure(q, base_L, base_U, facts + [('N', n, k, u + 1, 'UNPROVEN') for n, k, u in roots])
+        _, UR, _, _ = closure(q, base_L, base_U, facts + [('N', n, k, u + 1, 'UNPROVEN') for n, k, u, _ in roots])
     return ct, U, why, done, roots, UR
 
 def reason(q, n, k, U, why):
@@ -235,7 +236,7 @@ def build(indep):
     for q, nmax in FIELDS.items():
         ct, U, why, done, roots, UR = ours(q, indep, nmax)
         stat = {'better': 0, 'weaker': 0, 'unproven': 0, 'exact': 0, 'open': 0}
-        root_txt = ', '.join(f'\\(d_{q}({n},{k}) \\le {u}\\)' for n, k, u in roots)
+        root_txt = ', '.join(f'\\(d_{q}({n},{k}) \\le {u}\\)' for n, k, u, _ in roots)
         head = ''.join(f'<th>{k}</th>' for k in range(1, nmax + 1))
         trs = []
         for n in range(1, nmax + 1):
@@ -254,8 +255,9 @@ def build(indep):
                 if l == best and not cls: cls = 'e'
                 if unproven:
                     why_unproven = ('codetables.de and MinT attribute it to an &ldquo;LP&rdquo; entry in Brouwer&rsquo;s '
-                                    'database without a derivation, and none of the linear programs here reproduces it')
-                    is_root = any((n0, k0) == (n, k) for n0, k0, _ in roots)
+                                    'database without a derivation, none of the linear programs here reproduces it, and '
+                                    f'A.&nbsp;E.&nbsp;Brouwer could not confirm it from his records {cite("Brouwer2026pc")}')
+                    is_root = any((n0, k0) == (n, k) for n0, k0, _, _ in roots)
                     ub_txt = (f'{reason(q, n, k, U, why)}. codetables.de {cite("Grassl")} shows the upper bound {uct}, '
                               + (f'which is presumably wrong: {why_unproven}' if is_root else
                                  f'which follows from {root_txt}; this bound is presumably wrong: {why_unproven}'))

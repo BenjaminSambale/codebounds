@@ -1,5 +1,5 @@
-# q n k u: the upper bound d_q(n,k) <= u displayed by codetables.de is presumably wrong. codetables.de and MinT
+# q n k u key: the upper bound d_q(n,k) <= u displayed by codetables.de is presumably wrong. codetables.de and MinT
 # attribute it to an "LP" entry in Brouwer's database without a derivation, and none of the linear programs of this
-# repository reproduces it (see paper/codetables.pdf). The web pages show the bounds proved here in all entries whose
+# repository reproduces it (see paper/codetables.pdf). The reference key gives further information. The web pages show the bounds proved here in all entries whose
 # displayed upper bound follows from such a value.
-3 33 18 9
+3 33 18 9 Brouwer2026pc
