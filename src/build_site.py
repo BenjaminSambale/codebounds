@@ -51,6 +51,10 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-21', 'There are no \\([32,25,5]_3\\) and \\([29,23,5]_4\\) codes, by linear programming with the split '
+     'weight distributions with respect to a word of minimum weight of the dual code. Hence \\(d_3(32,25) = 4\\), '
+     '\\(d_4(29,23) = 4\\) and \\(d_4(30,23) = 5\\); codetables.de and MinT list the upper bounds 5, 5 and 6.',
+     f'{REPO}/tree/master/paper/lp_anchored'),
     ('2026-12-21', 'The upper bound \\(d_3(33,18) \\le 9\\) of codetables.de and MinT is attributed by both to an '
      '&ldquo;LP&rdquo; entry in Brouwer\'s database, without a derivation. None of our linear programs reproduces it, and '
      'A.&nbsp;E.&nbsp;Brouwer could not confirm it from his records. We regard it as an error. '
@@ -153,6 +157,20 @@ def ours(q, indep, nmax):
         q0, n, k, v = map(int, line.split())
         if q0 == q and (n, k) in U and U[(n, k)] > v:
             sys.exit(f'paper/lp_dual uses ub_{q}({n},{k}) = {v}, but only {U[(n, k)]} is proved here')
+    # the certificates in paper/lp_anchored (anchored linear programs) record the bounds they look up; these have
+    # to be proved here without them
+    anch = []
+    for fn in sorted(glob.glob(f'paper/lp_anchored/anch_q{q}_*.json')):
+        c = json.load(open(fn))
+        for m, j, v in c['table']:
+            if (m, j) in U and U[(m, j)] > v:
+                sys.exit(f'{fn} uses ub_{q}({m},{j}) = {v}, but only {U[(m, j)]} is proved here')
+            if (m, j) not in U and 1 <= j <= m and v < m - j + 1:
+                sys.exit(f'{fn} uses ub_{q}({m},{j}) = {v} outside the range of these pages')
+        anch.append(('N', c['n'], c['k'], c['d'], 'ANCH'))
+    if anch:
+        facts = facts + anch
+        _, U, why, _ = closure(q, base_L, base_U, facts)
     # upper bounds of codetables.de that are presumably wrong (data/unproven_codetables.txt), and the bounds
     # UR they imply together with everything proved here; an entry whose displayed bound is not better than UR
     # depends on one of these values
@@ -175,6 +193,9 @@ def reason(q, n, k, U, why):
         d = U[(n, k)] + 1
         if src == 'LP':
             return f'no \\([{n},{k},{d}]\\) code by linear programming, <a href="{REPO}/blob/master/results/q{q}/certs/q{q}_n{n}_k{k}_d{d}.json">certificate</a>'
+        if src == 'ANCH':
+            return (f'no \\([{n},{k},{d}]\\) code by linear programming with split weight distributions with respect to a word '
+                    f'of minimum weight of the dual code, <a href="{REPO}/blob/master/paper/lp_anchored/anch_q{q}_n{n}_k{k}_d{d}.json">certificate</a>')
         if src == 'DUAL':
             return (f'no \\([{n},{k},{d}]\\) code by linear programming with a case distinction on the minimum distance of the dual code, '
                     f'<a href="{REPO}/blob/master/paper/lp_dual/q{q}_n{n}_k{k}_d{d}.json">certificate</a>')
