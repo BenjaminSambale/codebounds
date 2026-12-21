@@ -35,6 +35,9 @@ propagated through elementary constructions (zero coordinate, subcode, shortenin
 residual code, construction $Y_1$).
 For a small number of entries the upper bound of [codetables.de](https://codetables.de) is not yet reproduced; the
 web pages show its bound there and mark the entry.
+Upper bounds of codetables.de that are presumably wrong are listed in `data/unproven_codetables.txt`
+(at present $d_3(33,18) \le 9$); in all entries whose displayed upper bound follows from
+such a value, the web pages show the bound proved here and mark the entry.
 The lower bounds are taken from codetables.de for the time being.
 
 ## Layout
@@ -43,6 +46,7 @@ The lower bounds are taken from codetables.de for the time being.
 |---|---|
 | `data/facts_literature.txt` | `N q n k d key`: there is no $[n,k,d]_q$ code, proved in the reference `key` |
 | `data/references.tsv` | the references |
+| `data/unproven_codetables.txt` | `q n k u`: the upper bound $d_q(n,k) \le u$ of codetables.de is presumably wrong |
 | `results/q*/bounds.txt` | upper bounds, lines `q n k u` |
 | `results/q*/facts_lp.txt` | bounds obtained by linear programming, `N q n k d LPb` with batch number $b$ |
 | `results/q*/certs/*.json` | the corresponding certificates |

@@ -51,6 +51,11 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-21', 'The upper bound \\(d_3(33,18) \\le 9\\) of codetables.de and MinT is attributed by both to an '
+     '&ldquo;LP&rdquo; entry in Brouwer\'s database, without a derivation, and none of our linear programs reproduces it. '
+     'We regard it as an error. '
+     'The table for \\(q = 3\\) now shows the bounds proved here in this entry and in the 41 entries whose upper bound on '
+     'codetables.de follows from it, marked in red.', ''),
     ('2026-12-20', 'V. Grauman showed that there are no \\([48,37,5]_2\\) and \\([85,73,5]_2\\) codes '
      '(<a href="https://doi.org/10.5281/zenodo.25024283">preprint</a>). Together with \\(d_2(84,12) \\le 36\\) and '
      'Construction \\(Y_1\\), this shows that there is no \\([84,72,5]_2\\) code, so a Sidon set in \\(\\mathbb{F}_2^{12}\\) '
@@ -147,7 +152,18 @@ def ours(q, indep, nmax):
         q0, n, k, v = map(int, line.split())
         if q0 == q and (n, k) in U and U[(n, k)] > v:
             sys.exit(f'paper/lp_dual uses ub_{q}({n},{k}) = {v}, but only {U[(n, k)]} is proved here')
-    return ct, U, why, done
+    # upper bounds of codetables.de that are presumably wrong (data/unproven_codetables.txt), and the bounds
+    # UR they imply together with everything proved here; an entry whose displayed bound is not better than UR
+    # depends on one of these values
+    roots = []
+    for line in open('data/unproven_codetables.txt'):
+        f = line.split()
+        if f and not f[0].startswith('#') and int(f[0]) == q:
+            roots.append((int(f[1]), int(f[2]), int(f[3])))
+    UR = U
+    if roots:
+        _, UR, _, _ = closure(q, base_L, base_U, facts + [('N', n, k, u + 1, 'UNPROVEN') for n, k, u in roots])
+    return ct, U, why, done, roots, UR
 
 def reason(q, n, k, U, why):
     """HTML text saying where the upper bound comes from."""
@@ -181,6 +197,7 @@ table.grid tbody th { position: sticky; left: 0; background: #f3f3f3; z-index: 1
 table.grid td.e { color: #777; }
 table.grid td.n, .key span.n { background: hsl(140, 45%, 85%); }
 table.grid td.c, .key span.c { background: hsl(40, 90%, 85%); }
+table.grid td.x, .key span.x { background: hsl(0, 70%, 88%); }
 .key span.e { color: #777; }
 table.grid td:hover { outline: 1px solid #000; cursor: pointer; }
 table.grid td.pin { outline: 2px solid #1a3a8a; }
@@ -216,8 +233,9 @@ def build(indep):
     open('docs/style.css', 'w').write(CSS)
     rows_overview = []
     for q, nmax in FIELDS.items():
-        ct, U, why, done = ours(q, indep, nmax)
-        stat = {'better': 0, 'weaker': 0, 'exact': 0, 'open': 0}
+        ct, U, why, done, roots, UR = ours(q, indep, nmax)
+        stat = {'better': 0, 'weaker': 0, 'unproven': 0, 'exact': 0, 'open': 0}
+        root_txt = ', '.join(f'\\(d_{q}({n},{k}) \\le {u}\\)' for n, k, u in roots)
         head = ''.join(f'<th>{k}</th>' for k in range(1, nmax + 1))
         trs = []
         for n in range(1, nmax + 1):
@@ -225,14 +243,24 @@ def build(indep):
             for k in range(1, nmax + 1):
                 if k > n: tds.append('<td></td>'); continue
                 l, uct = ct[(n, k)]; u = U[(n, k)]
-                best = min(u, uct)
+                unproven = u > uct and UR[(n, k)] <= uct
+                best = u if unproven else min(u, uct)
                 cls = ''
                 if u < uct: cls = 'n'; stat['better'] += 1
+                elif unproven: cls = 'x'; stat['unproven'] += 1
                 elif u > uct: cls = 'c'; stat['weaker'] += 1
                 if l == best: stat['exact'] += 1
                 else: stat['open'] += 1
                 if l == best and not cls: cls = 'e'
-                ub_txt = reason(q, n, k, U, why) if u <= uct else f'codetables.de {cite("Grassl")}, not yet reproduced (our bound so far: {u})'
+                if unproven:
+                    why_unproven = ('codetables.de and MinT attribute it to an &ldquo;LP&rdquo; entry in Brouwer&rsquo;s '
+                                    'database without a derivation, and none of the linear programs here reproduces it')
+                    is_root = any((n0, k0) == (n, k) for n0, k0, _ in roots)
+                    ub_txt = (f'{reason(q, n, k, U, why)}. codetables.de {cite("Grassl")} shows the upper bound {uct}, '
+                              + (f'which is presumably wrong: {why_unproven}' if is_root else
+                                 f'which follows from {root_txt}; this bound is presumably wrong: {why_unproven}'))
+                elif u <= uct: ub_txt = reason(q, n, k, U, why)
+                else: ub_txt = f'codetables.de {cite("Grassl")}, not yet reproduced (our bound so far: {u})'
                 t = (f'\\([{n},{k}]_{q}\\): {dtex(l, best)}. Lower bound {l}: codetables.de, '
                      f'<a href="{CT.format(q=q, n=n, k=k)}">construction</a>. Upper bound {best}: {ub_txt}.')
                 tds.append(f'<td class="{cls}" data-n="1" data-t="{html.escape(t)}">{iv(l, best)}</td>')
@@ -240,7 +268,7 @@ def build(indep):
         status = '' if done >= nmax else f' The upper bounds are being recomputed; so far up to \\(n = {done}\\), beyond that the bounds of codetables.de are shown.'
         body = f'''<h1>Bounds on \\(d_{q}(n,k)\\)</h1>
 <p>Rows: length \\(n\\), columns: dimension \\(k\\). An entry \\(a\\)&ndash;\\(b\\) means \\(a \\le d_{q}(n,k) \\le b\\). Move the mouse over an entry to see where the bounds come from; a click keeps the entry, a second click releases it.{status}</p>
-<p class="key"><span class="n">upper bound better than codetables.de</span><span class="c">upper bound taken from codetables.de, not yet reproduced</span><span class="e">exact</span></p>
+<p class="key"><span class="n">upper bound better than codetables.de</span><span class="c">upper bound taken from codetables.de, not yet reproduced</span><span class="x">codetables.de shows a smaller upper bound that is presumably wrong</span><span class="e">exact</span></p>
 <p id="info">&nbsp;</p>
 <div class="wrap"><table class="grid">
 <thead><tr><th>n\\k</th>{head}</tr></thead>
@@ -249,7 +277,7 @@ def build(indep):
 </tbody>
 </table></div>'''
         open(f'docs/q{q}.html', 'w').write(page(f'Bounds on d_{q}(n,k)', body, f'q{q}', SCRIPT))
-        rows_overview.append(f'<tr><td><a target="_self" href="q{q}.html">\\({q}\\)</a></td><td>\\(n \\le {nmax}\\)</td><td>{stat["exact"]}</td><td>{stat["open"]}</td><td>{stat["better"]}</td><td>{stat["weaker"]}</td></tr>')
+        rows_overview.append(f'<tr><td><a target="_self" href="q{q}.html">\\({q}\\)</a></td><td>\\(n \\le {nmax}\\)</td><td>{stat["exact"]}</td><td>{stat["open"]}</td><td>{stat["better"]}</td><td>{stat["weaker"]}</td><td>{stat["unproven"]}</td></tr>')
     refs = ''.join(ref_item(r) for r in REFS.values())
     news = ''.join(f'<li>{d}: {t}' + (f' <a href="{u}">Certificates</a>.' if u else '') + '</li>' for d, t, u in NEWS)
     body = f'''<h1>Bounds on the minimum distance of linear codes</h1>
@@ -270,7 +298,7 @@ Here every upper bound can be traced back through the scripts and data in the <a
 bound obtained by linear programming has a certificate that can be checked in exact arithmetic.</p>
 <p>All content of these pages was produced by Claude Opus 5.5 (Anthropic).</p>
 <table class="list">
-<tr><th>\\(q\\)</th><th>range</th><th>exact</th><th>open</th><th>upper bound better than codetables.de</th><th>not yet reproduced</th></tr>
+<tr><th>\\(q\\)</th><th>range</th><th>exact</th><th>open</th><th>upper bound better than codetables.de</th><th>not yet reproduced</th><th>upper bound of codetables.de presumably wrong</th></tr>
 {"".join(rows_overview)}
 </table>
 <h2>News</h2>

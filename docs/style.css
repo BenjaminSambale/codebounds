@@ -13,6 +13,7 @@ table.grid tbody th { position: sticky; left: 0; background: #f3f3f3; z-index: 1
 table.grid td.e { color: #777; }
 table.grid td.n, .key span.n { background: hsl(140, 45%, 85%); }
 table.grid td.c, .key span.c { background: hsl(40, 90%, 85%); }
+table.grid td.x, .key span.x { background: hsl(0, 70%, 88%); }
 .key span.e { color: #777; }
 table.grid td:hover { outline: 1px solid #000; cursor: pointer; }
 table.grid td.pin { outline: 2px solid #1a3a8a; }
