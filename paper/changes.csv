@@ -456,7 +456,36 @@ q,n,k,codetables_lb,codetables_ub,new_ub,closed,basis
 7,97,4,81,82,81,yes,Maruta tables
 7,24,5,17,18,17,yes,Maruta tables
 7,25,6,16,18,17,no,Maruta tables
+7,23,7,13,15,14,no,exhaustive search (search15)
+7,24,7,14,16,15,no,exhaustive search (search15)
+7,25,7,15,17,16,no,exhaustive search (search15)
 7,26,7,16,18,17,no,Maruta tables
+7,15,8,6,7,6,yes,exhaustive search (search15)
+7,16,9,6,7,6,yes,exhaustive search (search15)
+7,58,9,38,43,42,no,exhaustive search (search15)
+7,59,9,38,44,43,no,exhaustive search (search15)
+7,60,9,39,45,44,no,exhaustive search (search15)
+7,61,9,40,46,45,no,exhaustive search (search15)
+7,17,10,6,7,6,yes,exhaustive search (search15)
+7,59,10,37,43,42,no,exhaustive search (search15)
+7,60,10,38,44,43,no,exhaustive search (search15)
+7,18,11,6,7,6,yes,exhaustive search (search15)
+7,60,11,36,43,42,no,exhaustive search (search15)
+7,61,11,37,44,43,no,exhaustive search (search15)
+7,19,12,6,7,6,yes,exhaustive search (search15)
+7,61,12,36,43,42,no,exhaustive search (search15)
+7,20,13,6,7,6,yes,exhaustive search (search15)
+7,62,13,35,43,42,no,exhaustive search (search15)
+7,21,14,6,7,6,yes,exhaustive search (search15)
+7,63,14,35,43,42,no,exhaustive search (search15)
+7,22,15,6,7,6,yes,exhaustive search (search15)
+7,64,15,34,43,42,no,exhaustive search (search15)
+7,23,16,6,7,6,yes,exhaustive search (search15)
+7,65,16,33,43,42,no,exhaustive search (search15)
+7,24,17,6,7,6,yes,exhaustive search (search15)
+7,66,17,33,43,42,no,exhaustive search (search15)
+7,25,18,6,7,6,yes,exhaustive search (search15)
+7,67,18,33,43,42,no,exhaustive search (search15)
 7,26,19,6,7,6,yes,Maruta tables
 7,68,19,32,43,42,no,rules applied to codetables
 7,41,21,13,18,17,no,Maruta tables
@@ -505,16 +534,24 @@ q,n,k,codetables_lb,codetables_ub,new_ub,closed,basis
 7,66,46,11,18,17,no,Maruta tables
 7,73,46,14,24,23,no,rules applied to codetables
 7,51,47,3,4,3,yes,rules applied to codetables
+7,64,47,9,15,14,no,exhaustive search (search15)
+7,65,47,10,16,15,no,exhaustive search (search15)
+7,66,47,10,17,16,no,exhaustive search (search15)
 7,67,47,11,18,17,no,Maruta tables
 7,72,47,13,22,21,no,rules applied to codetables
 7,73,47,14,23,22,no,rules applied to codetables
 7,74,47,14,24,23,no,rules applied to codetables
 7,52,48,3,4,3,yes,rules applied to codetables
+7,65,48,9,15,14,no,exhaustive search (search15)
+7,66,48,10,16,15,no,exhaustive search (search15)
+7,67,48,10,17,16,no,exhaustive search (search15)
 7,68,48,11,18,17,no,Maruta tables
 7,73,48,13,22,21,no,rules applied to codetables
 7,74,48,14,23,22,no,rules applied to codetables
 7,75,48,14,24,23,no,rules applied to codetables
 7,53,49,3,4,3,yes,rules applied to codetables
+7,66,49,9,15,14,no,exhaustive search (search15)
+7,67,49,10,16,15,no,exhaustive search (search15)
 7,74,49,13,22,21,no,rules applied to codetables
 7,75,49,14,23,22,no,rules applied to codetables
 7,76,49,14,24,23,no,rules applied to codetables

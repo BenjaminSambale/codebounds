@@ -51,6 +51,11 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-22', 'There is no \\([15,8,7]_7\\) code, by an exhaustive computer search. Hence \\(d_7(15,8) = 6\\), and this was the '
+     'only entry of codetables.de with \\(n \\le 15\\) that is not exact. By shortening, \\(d_7(n,n-7) = 6\\) for '
+     '\\(15 \\le n \\le 25\\), and the upper bounds of \\(d_7(23,7)\\), \\(d_7(24,7)\\) and \\(d_7(25,7)\\) drop by one. '
+     'Beyond the range of these pages, 23 further entries of codetables.de improve, for instance \\(d_7(58,9) \\le 42\\).',
+     f'{REPO}/tree/master/paper/search15'),
     ('2026-12-21', 'There are no \\([32,25,5]_3\\) and \\([29,23,5]_4\\) codes, by linear programming with the split '
      'weight distributions with respect to a word of minimum weight of the dual code. Hence \\(d_3(32,25) = 4\\), '
      '\\(d_4(29,23) = 4\\) and \\(d_4(30,23) = 5\\); codetables.de and MinT list the upper bounds 5, 5 and 6.',
@@ -159,15 +164,17 @@ def ours(q, indep, nmax):
             sys.exit(f'paper/lp_dual uses ub_{q}({n},{k}) = {v}, but only {U[(n, k)]} is proved here')
     # the certificates in paper/lp_anchored (anchored linear programs) record the bounds they look up; these have
     # to be proved here without them
+    # the same for the exhaustive searches (paper/search*/result.json)
     anch = []
-    for fn in sorted(glob.glob(f'paper/lp_anchored/anch_q{q}_*.json')):
+    for fn in sorted(glob.glob(f'paper/lp_anchored/anch_q{q}_*.json')) + sorted(glob.glob('paper/search*/result.json')):
         c = json.load(open(fn))
+        if c.get('q', q) != q: continue
         for m, j, v in c['table']:
             if (m, j) in U and U[(m, j)] > v:
                 sys.exit(f'{fn} uses ub_{q}({m},{j}) = {v}, but only {U[(m, j)]} is proved here')
             if (m, j) not in U and 1 <= j <= m and v < m - j + 1:
                 sys.exit(f'{fn} uses ub_{q}({m},{j}) = {v} outside the range of these pages')
-        anch.append(('N', c['n'], c['k'], c['d'], 'ANCH'))
+        anch.append(('N', c['n'], c['k'], c['d'], 'ANCH' if 'lp_anchored' in fn else 'SEARCH:' + fn.split('/')[1]))
     if anch:
         facts = facts + anch
         _, U, why, _ = closure(q, base_L, base_U, facts)
@@ -196,6 +203,9 @@ def reason(q, n, k, U, why):
         if src == 'ANCH':
             return (f'no \\([{n},{k},{d}]\\) code by linear programming with split weight distributions with respect to a word '
                     f'of minimum weight of the dual code, <a href="{REPO}/blob/master/paper/lp_anchored/anch_q{q}_n{n}_k{k}_d{d}.json">certificate</a>')
+        if src.startswith('SEARCH:'):
+            return (f'no \\([{n},{k},{d}]\\) code by an exhaustive computer search, '
+                    f'<a href="{REPO}/tree/master/paper/{src[7:]}">programs and logs</a>')
         if src == 'DUAL':
             return (f'no \\([{n},{k},{d}]\\) code by linear programming with a case distinction on the minimum distance of the dual code, '
                     f'<a href="{REPO}/blob/master/paper/lp_dual/q{q}_n{n}_k{k}_d{d}.json">certificate</a>')
