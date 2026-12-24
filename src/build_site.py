@@ -51,6 +51,10 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-24', 'There is no \\([16,10,6]_7\\) code, by an exhaustive computer search as for \\([15,8,7]_7\\). Hence '
+     '\\(d_7(n,n-6) = 5\\) for \\(16 \\le n \\le 31\\), and \\(d_7(22,6) = 14\\), \\(d_7(23,6) = 15\\) and \\(d_7(24,6) = 16\\). '
+     'This improves 188 entries of codetables.de for \\(q = 7\\), 21 of them in the range of these pages.',
+     f'{REPO}/tree/master/paper/search16'),
     ('2026-12-22', 'There is no \\([15,8,7]_7\\) code, by an exhaustive computer search. Hence \\(d_7(15,8) = 6\\), and this was the '
      'only entry of codetables.de with \\(n \\le 15\\) that is not exact. By shortening, \\(d_7(n,n-7) = 6\\) for '
      '\\(15 \\le n \\le 25\\), and the upper bounds of \\(d_7(23,7)\\), \\(d_7(24,7)\\) and \\(d_7(25,7)\\) drop by one. '
