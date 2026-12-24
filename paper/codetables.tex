@@ -309,7 +309,7 @@ Applying \autoref{lemrules} to the bounds of~\cite{codetables} and the values of
 \end{description}
 \end{Thm}
 
-For example, there is no $[18,3,15]_9$ code since an arc in $\mathrm{PG}(2,9)$ meeting every line in at most $3$ points has at most $17$ points, but~\cite{codetables} lists $14\le d_9(18,3)\le 15$ (see also~\cite{Feulner}). Conversely, \cite{Maruta} gives $n_4(5,101)=138$, so there is a $[138,5,101]_4$ code, whereas~\cite{codetables} lists $\mathrm{lb}_4(138,5)=100$. We could not find a source for this code. This is the only lower bound of~\cite{codetables} that improves.
+For example, there is no $[18,3,15]_9$ code since an arc in $\mathrm{PG}(2,9)$ meeting every line in at most $3$ points has at most $17$ points, but~\cite{codetables} lists $14\le d_9(18,3)\le 15$ (see also~\cite{Feulner}). Conversely, \cite{Maruta} gives $n_4(5,101)=138$, so there is a $[138,5,101]_4$ code, whereas~\cite{codetables} lists $\mathrm{lb}_4(138,5)=100$. We could not find a source for this code. Apart from \autoref{propseven3}, this is the only lower bound of~\cite{codetables} that improves.
 
 \section{Linear programming}\label{seclp}
 
@@ -517,6 +517,21 @@ Shortening yields $d_7(n,n-6)\le 5$ for $n\ge 16$, and $d_7(n,n-6)\ge 5$ for $n\
 \end{proof}
 
 By \autoref{lemrules}, \autoref{propseven2} improves $188$ further entries of~\cite{codetables}, including the $16$ exact values above and $d_7(22,6)=14$, $d_7(23,6)=15$ and $d_7(24,6)=16$. These $188$ entries are counted in \autoref{tabsummary}.
+
+The same search also finds codes. For $19\le n\le 28$, \cite{codetables} lists $4\le d_7(n,n-5)\le 5$.
+
+\begin{Prop}\label{propseven3}
+There are $[19,14,5]_7$ and $[20,15,5]_7$ codes. In particular, $d_7(19,14)=d_7(20,15)=5$.
+\end{Prop}
+\begin{proof}
+Let $C_{19}$ and $C_{20}$ be the codes with the parity check matrices
+\[{\scriptstyle\begin{pmatrix}1&1&1&1&1&1&1&1&1&1&1&1&1&0&0&0&0&0&0\\0&6&2&1&4&6&4&5&1&2&6&4&0&1&5&1&0&0&0\\6&5&3&4&3&1&2&1&2&5&4&6&0&2&4&0&1&0&0\\4&3&2&1&0&6&5&4&0&4&4&3&0&3&3&0&0&1&0\\6&6&6&6&5&5&4&3&2&1&0&0&0&4&2&0&0&0&1\end{pmatrix}}\]
+and
+\[{\scriptstyle\begin{pmatrix}1&1&1&1&1&1&1&1&1&1&1&1&1&0&0&0&0&0&0&0\\1&4&6&0&3&6&3&4&1&4&0&1&0&6&3&4&1&0&0&0\\1&0&5&2&5&3&2&3&5&1&3&4&0&4&1&1&0&1&0&0\\6&5&4&1&5&0&3&2&3&1&4&5&0&1&1&4&0&0&1&0\\6&6&6&6&5&5&4&4&3&2&1&0&0&4&3&6&0&0&0&1\end{pmatrix}}\]
+respectively. Computing the weight distributions of the dual codes and applying the MacWilliams identities shows that $C_{19}$ and $C_{20}$ have minimum distance $5$, with $6750$ and $9036$ words of weight $5$ respectively.
+\end{proof}
+
+We found these codes with the search of \autoref{propseven}. Both have a dual word $u$ of weight $13$ such that the words vanishing on the support of $u$ form a $[6,2,5]_7$ code for $C_{19}$ and a $[7,3,5]_7$ code for $C_{20}$.
 
 \section{Unjustified entries}\label{secunjust}
 

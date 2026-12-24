@@ -8,6 +8,7 @@ Lower bounds: codetables.de for the time being (cache/codetables), marked as suc
 import os, sys, re, json, glob, html, datetime, unicodedata
 sys.path.insert(0, os.path.dirname(__file__))
 from propagate import closure
+import codes
 
 FIELDS = {2: 128, 3: 64, 4: 64, 5: 32, 7: 32, 8: 32, 9: 32}
 REPO = 'https://github.com/BenjaminSambale/codebounds'
@@ -51,6 +52,10 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-24', 'There are \\([19,14,5]_7\\) and \\([20,15,5]_7\\) codes, found by the search used for the upper bounds '
+     'below. Hence \\(d_7(19,14) = d_7(20,15) = 5\\); codetables.de lists the lower bound 4. These are the first lower bounds '
+     'here that are better than on codetables.de; the search for longer \\([n,n-5,5]_7\\) codes is running.',
+     f'{REPO}/tree/master/paper/search19'),
     ('2026-12-24', 'There is no \\([16,10,6]_7\\) code, by an exhaustive computer search as for \\([15,8,7]_7\\). Hence '
      '\\(d_7(n,n-6) = 5\\) for \\(16 \\le n \\le 31\\), and \\(d_7(22,6) = 14\\), \\(d_7(23,6) = 15\\) and \\(d_7(24,6) = 16\\). '
      'This improves 188 entries of codetables.de for \\(q = 7\\), 21 of them in the range of these pages.',
@@ -193,7 +198,27 @@ def ours(q, indep, nmax):
     UR = U
     if roots:
         _, UR, _, _ = closure(q, base_L, base_U, facts + [('N', n, k, u + 1, 'UNPROVEN') for n, k, u, _ in roots])
-    return ct, U, why, done, roots, UR
+    # lower bounds: codetables.de and the codes found here (paper/search*/codes.json, checked by src/codes.py)
+    efacts = []
+    for c in codes.load(q):
+        codes.check(c)
+        efacts.append(('E', c['n'], c['k'], c['d'], 'CODE:' + c['file'].split('/')[1]))
+    L, _, _, why_l = closure(q, {x: v[0] for x, v in ct.items()}, U, efacts)
+    bad = sorted(x for x in U if L[x] > U[x])
+    if bad: sys.exit(f'q = {q}: lower bound above the upper bound at {bad[:5]}')
+    return ct, U, why, done, roots, UR, L, why_l
+
+LRULE = {'zero': 'append a zero coordinate to the \\([{m},{j}]\\) code', 'subcode': 'subcode of the \\([{m},{j}]\\) code',
+         'shorten': 'shorten the \\([{m},{j}]\\) code', 'puncture': 'puncture the \\([{m},{j}]\\) code',
+         'parity': 'parity extension of the \\([{m},{j}]\\) code'}
+
+def lreason(q, n, k, L, why_l):
+    """HTML text saying where a lower bound better than codetables.de comes from."""
+    rule, src, par = why_l[(n, k)]
+    if rule == 'fact':
+        return (f'a \\([{n},{k},{L[(n, k)]}]_{q}\\) code found by a computer search, '
+                f'<a href="{REPO}/blob/master/paper/{src[5:]}/codes.json">parity check matrix</a>')
+    return LRULE[rule].format(m=par[0], j=par[1])
 
 def reason(q, n, k, U, why):
     """HTML text saying where the upper bound comes from."""
@@ -234,6 +259,8 @@ table.grid td.e { color: #777; }
 table.grid td.n, .key span.n { background: hsl(140, 45%, 85%); }
 table.grid td.c, .key span.c { background: hsl(40, 90%, 85%); }
 table.grid td.x, .key span.x { background: hsl(0, 70%, 88%); }
+table.grid td.l, .key span.l { background: hsl(205, 70%, 86%); }
+table.grid td.nl { background: linear-gradient(135deg, hsl(140, 45%, 85%) 50%, hsl(205, 70%, 86%) 50%); }
 .key span.e { color: #777; }
 table.grid td:hover { outline: 1px solid #000; cursor: pointer; }
 table.grid td.pin { outline: 2px solid #1a3a8a; }
@@ -269,8 +296,8 @@ def build(indep):
     open('docs/style.css', 'w').write(CSS)
     rows_overview = []; notes = []; total_weaker = 0
     for q, nmax in FIELDS.items():
-        ct, U, why, done, roots, UR = ours(q, indep, nmax)
-        stat = {'better': 0, 'weaker': 0, 'unproven': 0, 'exact': 0, 'open': 0}
+        ct, U, why, done, roots, UR, L, why_l = ours(q, indep, nmax)
+        stat = {'better': 0, 'weaker': 0, 'unproven': 0, 'exact': 0, 'open': 0, 'lbetter': 0}
         root_txt = ', '.join(f'\\(d_{q}({n},{k}) \\le {u}\\)' for n, k, u, _ in roots)
         head = ''.join(f'<th>{k}</th>' for k in range(1, nmax + 1))
         trs = []
@@ -278,13 +305,15 @@ def build(indep):
             tds = []
             for k in range(1, nmax + 1):
                 if k > n: tds.append('<td></td>'); continue
-                l, uct = ct[(n, k)]; u = U[(n, k)]
+                lct, uct = ct[(n, k)]; u = U[(n, k)]; l = L[(n, k)]
                 unproven = u > uct and UR[(n, k)] <= uct
                 best = u if unproven else min(u, uct)
                 cls = ''
                 if u < uct: cls = 'n'; stat['better'] += 1
                 elif unproven: cls = 'x'; stat['unproven'] += 1
                 elif u > uct: cls = 'c'; stat['weaker'] += 1
+                if l > lct:
+                    stat['lbetter'] += 1; cls = 'nl' if cls == 'n' else (cls or 'l')
                 if l == best: stat['exact'] += 1
                 else: stat['open'] += 1
                 if l == best and not cls: cls = 'e'
@@ -298,18 +327,23 @@ def build(indep):
                                  f'which follows from {root_txt}; this bound is presumably wrong: {why_unproven}'))
                 elif u <= uct: ub_txt = reason(q, n, k, U, why)
                 else: ub_txt = f'codetables.de {cite("Grassl")}, not yet reproduced (our bound so far: {u})'
-                t = (f'\\([{n},{k}]_{q}\\): {dtex(l, best)}. Lower bound {l}: codetables.de, '
-                     f'<a href="{CT.format(q=q, n=n, k=k)}">construction</a>. Upper bound {best}: {ub_txt}.')
+                lb_txt = (f'codetables.de, <a href="{CT.format(q=q, n=n, k=k)}">construction</a>' if l == lct else
+                          f'{lreason(q, n, k, L, why_l)} (codetables.de: {lct})')
+                t = f'\\([{n},{k}]_{q}\\): {dtex(l, best)}. Lower bound {l}: {lb_txt}. Upper bound {best}: {ub_txt}.'
                 tds.append(f'<td class="{cls}" data-n="1" data-t="{html.escape(t)}">{iv(l, best)}</td>')
             trs.append(f'<tr><th>{n}</th>{"".join(tds)}</tr>')
         key = ''.join(f'<span class="{c}">{txt}</span>' for c, txt, cnt in (
             ('n', 'upper bound better than codetables.de', stat['better']),
+            ('l', 'lower bound better than codetables.de', stat['lbetter']),
             ('c', 'upper bound taken from codetables.de, not yet reproduced', stat['weaker']),
             ('x', 'smaller upper bound of codetables.de based on a presumably wrong bound', stat['unproven']),
             ('e', 'exact', stat['exact'])) if cnt)
         if stat['unproven']:
             notes.append(f'For \\(q = {q}\\), codetables.de shows smaller upper bounds in {stat["unproven"]} entries. They follow '
                          f'from {root_txt}, which is presumably wrong (see the news below); the table shows the bounds proved here.')
+        if stat['lbetter']:
+            notes.append(f'For \\(q = {q}\\), the lower bound is better than on codetables.de in {stat["lbetter"]} entries, '
+                         'by codes found here.')
         if stat['weaker']:
             notes.append(f'For \\(q = {q}\\), the upper bound of codetables.de is not yet reproduced in {stat["weaker"]} entries; '
                          'the table shows the bound of codetables.de there.')
@@ -337,8 +371,8 @@ Such a code is called an \\([n,k,d]_q\\) code.
 Let \\(d_q(n,k)\\) be the largest \\(d\\) such that an \\([n,k,d]_q\\) code exists. These tables give lower and
 upper bounds for small parameters. {"Apart from the entries marked as not yet reproduced, every" if total_weaker else "Every"} upper bound is proved here:
 by a published result, by linear programming with an exact certificate, or by an elementary construction from another entry.
-The lower bounds are taken from <a href="https://codetables.de">codetables.de</a> for the time being; an open database of
-the corresponding codes is planned.</p>
+The lower bounds are taken from <a href="https://codetables.de">codetables.de</a> for the time being, except for a few
+entries with codes found here; an open database of the corresponding codes is planned.</p>
 <p>Other tables: <a href="https://codetables.de">codetables.de</a> by M. Grassl covers larger lengths, but many of its upper
 bounds go back to Brouwer's tables of 2007 without a derivation on the entry pages.
 <a href="http://mint.sbg.ac.at/table.php?i=c">MinT</a> covers fields of size up to 256.

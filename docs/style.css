@@ -14,6 +14,8 @@ table.grid td.e { color: #777; }
 table.grid td.n, .key span.n { background: hsl(140, 45%, 85%); }
 table.grid td.c, .key span.c { background: hsl(40, 90%, 85%); }
 table.grid td.x, .key span.x { background: hsl(0, 70%, 88%); }
+table.grid td.l, .key span.l { background: hsl(205, 70%, 86%); }
+table.grid td.nl { background: linear-gradient(135deg, hsl(140, 45%, 85%) 50%, hsl(205, 70%, 86%) 50%); }
 .key span.e { color: #777; }
 table.grid td:hover { outline: 1px solid #000; cursor: pointer; }
 table.grid td.pin { outline: 2px solid #1a3a8a; }
