@@ -1,0 +1,6 @@
+centralizer algebra of dimension 5, 40 generators
+g = 11000 01100 00110 00011 00001, N = 21: 401 orbits (length 7), 393 valid (1 fixed), 3 classes of valid orbits; caps 1:1; 11 groups (key -1), 0 fixed points in groups
+root orbit 8 (size 7, fixed in -1): 10 second-level classes, nodes 10, solutions 0, 0s
+root orbit 57 (size 7, fixed in -1): 25 second-level classes, nodes 25, solutions 0, 0s
+root orbit 400 (size 1, fixed in 1): 0 second-level classes, nodes 0, solutions 0, 0s
+DONE N 21 complete solutions 0 nodes 35 0s
