@@ -51,6 +51,8 @@
 \newcommand{\Inn}{\operatorname{Inn}}
 \newcommand{\Out}{\operatorname{Out}}
 \newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\PGL}{\operatorname{PGL}}
 \newcommand{\SL}{\operatorname{SL}}
 \newcommand{\PSU}{\operatorname{PSU}}
 \newcommand{\PSL}{\operatorname{PSL}}
@@ -86,7 +88,7 @@
 \frenchspacing
 \maketitle
 \begin{abstract}\noindent
-We compare the upper bounds in Grassl's tables of linear codes with published nonexistence results and with Maruta's tables of the minimum length of linear codes of small dimension. Propagating these results by elementary constructions improves the upper bound of 2027 entries of the tables, and 239 of them become exact values. For instance, there is no binary $[32,14,9]$ code, so the largest minimum distance of a binary $[32,14]$ code is $8$. The linear programming bound with several families of additional inequalities and exact certificates yields $18$ nonexistence results for small lengths that are contained neither in these tables nor in the tables MinT of Sch\"urer and Schmid, for instance there is no binary $[62,19,22]$ code. Applying the same conditions to the dual code, with a case distinction on its minimum distance, we obtain ten further such results, for instance there is no $[31,23,7]$ code over $\FF_5$. Combining a recent result of Grauman with Construction~$Y_1$, we show that a Sidon set in $\FF_2^{12}$ has at most $84$ elements. Exhaustive computer searches show that there are no $[15,8,7]$ and $[16,10,6]$ codes over $\FF_7$. Moreover, some entries of the tables display upper bounds that are not justified by their own derivation.
+We compare the upper bounds in Grassl's tables of linear codes with published nonexistence results and with Maruta's tables of the minimum length of linear codes of small dimension. Propagating these results by elementary constructions improves the upper bound of 2192 entries of the tables, and 266 of them become exact values. For instance, there is no binary $[32,14,9]$ code, so the largest minimum distance of a binary $[32,14]$ code is $8$. The linear programming bound with several families of additional inequalities and exact certificates yields $18$ nonexistence results for small lengths that are contained neither in these tables nor in the tables MinT of Sch\"urer and Schmid, for instance there is no binary $[62,19,22]$ code. Applying the same conditions to the dual code, with a case distinction on its minimum distance, we obtain ten further such results, for instance there is no $[31,23,7]$ code over $\FF_5$. Combining a recent result of Grauman with Construction~$Y_1$, we show that a Sidon set in $\FF_2^{12}$ has at most $84$ elements. Exhaustive computer searches show that there are no $[15,8,7]$ and $[16,10,6]$ codes over $\FF_7$ and no $[16,9,7]$ code over $\FF_8$. Moreover, some entries of the tables display upper bounds that are not justified by their own derivation.
 \end{abstract}
 
 \textbf{Keywords:} linear codes, minimum distance, tables of codes, nonexistence, Griesmer bound\\
@@ -98,7 +100,7 @@ For a prime power $q$ and $1\le k\le n$ let $d_q(n,k)$ be the largest $d$ such t
 
 We compare these upper bounds with nonexistence results published since then and with the tables~\cite{Maruta} of Maruta on $n_q(k,d)$ for $3\le k\le 6$. The elementary rules in \autoref{lemrules} then propagate each new bound to further entries. \autoref{tabsummary} summarizes the outcome. Combining the nonexistence of $[48,37,5]_2$ codes due to Grauman~\cite{Grauman} with Construction~$Y_1$, we show in \autoref{propsidon} that there is no $[84,72,5]_2$ code. Hence, a Sidon set in $\FF_2^{12}$ has at most $84$ elements.
 
-In \autoref{seclp} we apply the linear programming bound with additional inequalities to $q=2$ and $n\le 128$, to $q\in\{3,4\}$ and $n\le 64$, and to $q\in\{5,7,8,9\}$ and $n\le 32$. This gives $18$ new nonexistence results (\autoref{thmlp}) and $52$ further improved entries of~\cite{codetables} (\autoref{tablp}). The $9$ entries for $q\in\{7,8\}$ in \autoref{tablp} are also contained in the tables~\cite{MinT} of Sch\"urer and Schmid. In \autoref{secdual} we apply the conditions of the linear program to the dual code as well, with a case distinction on its minimum distance. This yields the exact values $d_2(57,46)=4$, $d_2(58,46)=5$ and $d_5(31,23)=6$, which are open in~\cite{codetables} and~\cite{MinT}, and eight further nonexistence results over $\FF_4$ and $\FF_5$ that are contained in neither table. The first two exact values also follow from a recent result of Grauman~\cite{Grauman}. In \autoref{secternary} we prove the upper bound $d_3(24,8)\le 11$, for which~\cite{codetables} gives no reference, and discuss the entry $\mathrm{ub}_3(33,18)=9$, which we could not verify. In \autoref{secseven} we show $d_7(15,8)=6$ and $d_7(16,10)=5$ by computer searches. This is the only entry of~\cite{codetables} with $n\le 15$ that is not exact.
+In \autoref{seclp} we apply the linear programming bound with additional inequalities to $q=2$ and $n\le 128$, to $q\in\{3,4\}$ and $n\le 64$, and to $q\in\{5,7,8,9\}$ and $n\le 32$. This gives $18$ new nonexistence results (\autoref{thmlp}) and $52$ further improved entries of~\cite{codetables} (\autoref{tablp}). The $9$ entries for $q\in\{7,8\}$ in \autoref{tablp} are also contained in the tables~\cite{MinT} of Sch\"urer and Schmid. In \autoref{secdual} we apply the conditions of the linear program to the dual code as well, with a case distinction on its minimum distance. This yields the exact values $d_2(57,46)=4$, $d_2(58,46)=5$ and $d_5(31,23)=6$, which are open in~\cite{codetables} and~\cite{MinT}, and eight further nonexistence results over $\FF_4$ and $\FF_5$ that are contained in neither table. The first two exact values also follow from a recent result of Grauman~\cite{Grauman}. In \autoref{secternary} we prove the upper bound $d_3(24,8)\le 11$, for which~\cite{codetables} gives no reference, and discuss the entry $\mathrm{ub}_3(33,18)=9$, which we could not verify. In \autoref{secseven} we show $d_7(15,8)=6$, $d_7(16,10)=5$ and $d_8(16,9)=6$ by computer searches. The entry $[15,8]_7$ is the only entry of~\cite{codetables} with $n\le 15$ that is not exact.
 
 \begin{table}[ht]
 \centering
@@ -106,8 +108,8 @@ In \autoref{seclp} we apply the linear programming bound with additional inequal
 \toprule
 $q$&2&3&4&5&7&8&9&total\\
 \midrule
-improved upper bounds&174&62&32&793&336&79&551&2027\\
-new exact values of $d_q(n,k)$&87&19&14&33&48&5&33&239\\
+improved upper bounds&174&62&32&793&336&244&551&2192\\
+new exact values of $d_q(n,k)$&87&19&14&33&48&32&33&266\\
 \bottomrule
 \end{tabular}
 \caption{Entries of~\cite{codetables} improved in this note}\label{tabsummary}
@@ -475,7 +477,7 @@ For $N\ge 0$ let $m(N)$ be the largest $m$ with $\sum_{i=0}^{m-1}\lceil 10/3^i\r
 For $p=11$ and $c=3$, the code $C$ is invariant under the simultaneous cyclic shift of three blocks of $11$ coordinates, which is excluded by the computer search in \autoref{remternary}. Let $p=5$ and $c=6$. If $\dim E=16$, then deleting the fixed points from the words of $E$ yields a $[30,16,\ge10]_3$ code, which does not exist by~\cite{codetables}. If $\dim E=12$, then $\dim F=6$. Since $F^*=0$ (as $f=3<10$), the map sending a word of $F$ to its values on the six cycles is an isomorphism onto $\FF_3^6$. Hence, $F$ contains a word that is nonzero on exactly one cycle. This word has weight at most $5+3=8$, a contradiction.
 \end{proof}
 
-\section{An entry over \texorpdfstring{$\FF_7$}{F7}}\label{secseven}
+\section{Entries over \texorpdfstring{$\FF_7$ and $\FF_8$}{F7 and F8}}\label{secseven}
 
 The entry $[15,8]_7$ is the only entry of~\cite{codetables} with $n\le 15$ that is not exact. Both~\cite{codetables} and~\cite{MinT} list $6\le d_7(15,8)\le 7$.
 
@@ -531,7 +533,29 @@ and
 respectively. Computing the weight distributions of the dual codes and applying the MacWilliams identities shows that $C_{19}$ and $C_{20}$ have minimum distance $5$, with $6750$ and $9036$ words of weight $5$ respectively.
 \end{proof}
 
-We found these codes with the search of \autoref{propseven}. Both have a dual word $u$ of weight $13$ such that the words vanishing on the support of $u$ form a $[6,2,5]_7$ code for $C_{19}$ and a $[7,3,5]_7$ code for $C_{20}$.
+We found these codes with the search of \autoref{propseven}. Both have a dual word $u$ of weight $13$ such that the words vanishing on the support of $u$ form a $[6,2,5]_7$ code for $C_{19}$ and a $[7,3,5]_7$ code for $C_{20}$. The columns of the parity check matrix of $C_{20}$ are $20$ points of $\PG(4,7)$, any four of them linearly independent. Their stabilizer in $\PGL(5,7)$ is cyclic of order $5$ and has four orbits of length $5$ on them. Every point of $\PG(4,7)$ lies on a plane spanned by three of these points. Hence no column can be added, and $C_{20}$ does not extend to a $[21,16,5]_7$ code in this way.
+
+The same search over $\FF_8$ settles the entry $[16,9]_8$, for which~\cite{codetables} lists $6\le d_8(16,9)\le 7$.
+
+\begin{Prop}\label{propeight}
+There is no $[16,9,7]_8$ code. In particular, $d_8(n,n-7)=6$ for $16\le n\le 57$.
+\end{Prop}
+\begin{proof}
+Let $C$ be a $[16,9,7]_8$ code, and define $j$, $u$ and $T$ as in the proof of \autoref{propseven}. As there, deleting the coordinates in $T$ from the words of $C$ vanishing on $T$ yields a $[16-j,10-j,7]_8$ code $D$, and the restrictions of the words of $C$ to $T$ form the space of all vectors orthogonal to the restriction of $u$. By~\cite{codetables}, we have $d_8(n,n-6)\le 6$ for $10\le n\le 15$ and $d_8(16,7)\le 8$. Hence, $j\in\{7,8\}$. After multiplying the coordinates by nonzero scalars and permuting them, we may assume that $T=\{1,\ldots,j\}$ and that the restriction of $u$ to $T$ is $(1,\ldots,1)$.
+
+If $j=8$, then every two columns of a generator matrix of the $[8,2,7]_8$ code $D$ are linearly independent, so they represent $8$ of the $9$ points of the projective line over $\FF_8$. Since $\GL(2,8)$ acts transitively on these points, we may assume after a monomial transformation of the coordinates $9,\ldots,16$ that $D$ consists of the words $(a\cdot v_\alpha)_{\alpha\in\FF_8}$ with $a\in\FF_8^2$ and $v_\alpha=(1,\alpha)$. If $j=7$, then every three columns of a generator matrix of the $[9,3,7]_8$ code $D$ are linearly independent, so they define a set $K$ of $9$ points in the projective plane over $\FF_8$, no three of them collinear. A computation shows that there are exactly two such sets $K$ up to projective equivalence. Their stabilizers in $\PGL(3,8)$ have orders $504$ and $56$, and the first one is a conic.
+
+In all cases we define $\rho$ and $x_1=0,x_2,\ldots,x_j$ as in the proof of \autoref{propseven}, with $\FF_8$ in place of $\FF_7$. Then $C$ has minimum distance at least $7$ if and only if $\wt(y)+\rho\bigl(\sum_{i=1}^jy_ix_i\bigr)\ge 7$ for all $0\ne y\in\FF_8^j$ with $\sum_iy_i=0$. In particular, $x_2+D,\ldots,x_j+D$ are distinct cosets with $\rho\ge 5$. The numbers of cosets of $D$ with $\rho=0,1,\ldots$ are
+\begin{align*}
+&1,\ 56,\ 1372,\ 19208,\ 142345,\ 99092,\ 70&&(j=8),\\
+&1,\ 63,\ 1764,\ 28812,\ 196245,\ 35259&&(j=7,\text{ both sets }K).
+\end{align*}
+The stabilizer of the set of points $\langle v_\alpha\rangle$ in $\PGL(2,8)$ for $j=8$, and the stabilizer of $K$ in $\PGL(3,8)$ for $j=7$, together with the scalar matrices act on $D$ by monomial maps. They have $260$ orbits for $j=8$, and $13$ and $94$ orbits for the two sets $K$, on the cosets with $\rho\ge 5$. The depth-first search of \autoref{propseven} over $x_3+D<\ldots<x_j+D$, with $x_2+D$ running over orbit representatives, finds no solution in all three cases. This takes about $64$ hours of CPU time for $j=8$ and a few seconds for $j=7$ with a program in C that computes in $\FF_8$ with addition and multiplication tables. As a test, the same program with $7$ replaced by $6$ finds a code, and we checked independently that it is a $[16,9,6]_8$ code. Over $\FF_7$ it visits the same numbers of nodes at every depth as the program used in the proof of \autoref{propseven2}.
+
+Shortening yields $d_8(n,n-7)\le 6$ for $n\ge 16$, and $d_8(n,n-7)\ge 6$ for $n\le 57$ by~\cite{codetables}.
+\end{proof}
+
+By \autoref{lemrules}, \autoref{propeight} improves $165$ entries of~\cite{codetables}, including the $27$ exact values $d_8(n,n-7)=6$ for $16\le n\le 34$ and $d_8(n,n-8)=7$ for $17\le n\le 24$. These $165$ entries are counted in \autoref{tabsummary}.
 
 \section{Unjustified entries}\label{secunjust}
 

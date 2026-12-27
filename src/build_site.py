@@ -52,6 +52,11 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-27', 'There is no \\([16,9,7]_8\\) code, by an exhaustive computer search as for \\([16,10,6]_7\\), with '
+     'arithmetic in \\(\\mathbb{F}_8\\). Hence \\(d_8(n,n-7) = 6\\) for \\(16 \\le n \\le 57\\) and \\(d_8(n,n-8) = 7\\) '
+     'for \\(17 \\le n \\le 24\\). This improves 165 entries of codetables.de for \\(q = 8\\), 43 of them in the range '
+     'of these pages.',
+     f'{REPO}/tree/master/paper/search16q8'),
     ('2026-12-24', 'There are \\([19,14,5]_7\\) and \\([20,15,5]_7\\) codes, found by the search used for the upper bounds '
      'below. Hence \\(d_7(19,14) = d_7(20,15) = 5\\); codetables.de lists the lower bound 4. These are the first lower bounds '
      'here that are better than on codetables.de; the search for longer \\([n,n-5,5]_7\\) codes is running.',
