@@ -52,6 +52,10 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-30', 'There is an \\([18,12,6]_9\\) code, found by a search for 18 points of \\(\\mathrm{PG}(5,9)\\), any five of '
+     'them linearly independent, that are invariant under \\(\\mathrm{diag}(1,1,1,1,-1,-1)\\). Hence \\(d_9(18,12) = 6\\); '
+     'codetables.de and MinT list the lower bound 5.',
+     f'{REPO}/tree/master/paper/search18q9'),
     ('2026-12-30', 'There is no \\([21,16,5]_7\\) code, and hence no \\([21,5,15]_7\\) code, by exhaustive computer searches, '
      'one for each possible number 6, 7, 8 of columns of a parity check matrix in a hyperplane. Hence the '
      '\\([20,15,5]_7\\) code below is optimal, \\(d_7(n,n-5) = 4\\) for \\(21 \\le n \\le 30\\) and \\(d_7(21,5) = 14\\). '
@@ -352,7 +356,7 @@ def build(indep):
             notes.append(f'For \\(q = {q}\\), codetables.de shows smaller upper bounds in {stat["unproven"]} entries. They follow '
                          f'from {root_txt}, which is presumably wrong (see the news below); the table shows the bounds proved here.')
         if stat['lbetter']:
-            notes.append(f'For \\(q = {q}\\), the lower bound is better than on codetables.de in {stat["lbetter"]} entries, '
+            notes.append(f'For \\(q = {q}\\), the lower bound is better than on codetables.de in {stat["lbetter"]} {"entry" if stat["lbetter"] == 1 else "entries"}, '
                          'by codes found here.')
         if stat['weaker']:
             notes.append(f'For \\(q = {q}\\), the upper bound of codetables.de is not yet reproduced in {stat["weaker"]} entries; '

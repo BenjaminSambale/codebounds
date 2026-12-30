@@ -100,7 +100,7 @@ For a prime power $q$ and $1\le k\le n$ let $d_q(n,k)$ be the largest $d$ such t
 
 We compare these upper bounds with nonexistence results published since then and with the tables~\cite{Maruta} of Maruta on $n_q(k,d)$ for $3\le k\le 6$. The elementary rules in \autoref{lemrules} then propagate each new bound to further entries. \autoref{tabsummary} summarizes the outcome. Combining the nonexistence of $[48,37,5]_2$ codes due to Grauman~\cite{Grauman} with Construction~$Y_1$, we show in \autoref{propsidon} that there is no $[84,72,5]_2$ code. Hence, a Sidon set in $\FF_2^{12}$ has at most $84$ elements.
 
-In \autoref{seclp} we apply the linear programming bound with additional inequalities to $q=2$ and $n\le 128$, to $q\in\{3,4\}$ and $n\le 64$, and to $q\in\{5,7,8,9\}$ and $n\le 32$. This gives $18$ new nonexistence results (\autoref{thmlp}) and $52$ further improved entries of~\cite{codetables} (\autoref{tablp}). The $9$ entries for $q\in\{7,8\}$ in \autoref{tablp} are also contained in the tables~\cite{MinT} of Sch\"urer and Schmid. In \autoref{secdual} we apply the conditions of the linear program to the dual code as well, with a case distinction on its minimum distance. This yields the exact values $d_2(57,46)=4$, $d_2(58,46)=5$ and $d_5(31,23)=6$, which are open in~\cite{codetables} and~\cite{MinT}, and eight further nonexistence results over $\FF_4$ and $\FF_5$ that are contained in neither table. The first two exact values also follow from a recent result of Grauman~\cite{Grauman}. In \autoref{secternary} we prove the upper bound $d_3(24,8)\le 11$, for which~\cite{codetables} gives no reference, and discuss the entry $\mathrm{ub}_3(33,18)=9$, which we could not verify. In \autoref{secseven} we show $d_7(15,8)=6$, $d_7(16,10)=5$, $d_7(21,16)=4$ and $d_8(16,9)=6$ by computer searches. The entry $[15,8]_7$ is the only entry of~\cite{codetables} with $n\le 15$ that is not exact.
+In \autoref{seclp} we apply the linear programming bound with additional inequalities to $q=2$ and $n\le 128$, to $q\in\{3,4\}$ and $n\le 64$, and to $q\in\{5,7,8,9\}$ and $n\le 32$. This gives $18$ new nonexistence results (\autoref{thmlp}) and $52$ further improved entries of~\cite{codetables} (\autoref{tablp}). The $9$ entries for $q\in\{7,8\}$ in \autoref{tablp} are also contained in the tables~\cite{MinT} of Sch\"urer and Schmid. In \autoref{secdual} we apply the conditions of the linear program to the dual code as well, with a case distinction on its minimum distance. This yields the exact values $d_2(57,46)=4$, $d_2(58,46)=5$ and $d_5(31,23)=6$, which are open in~\cite{codetables} and~\cite{MinT}, and eight further nonexistence results over $\FF_4$ and $\FF_5$ that are contained in neither table. The first two exact values also follow from a recent result of Grauman~\cite{Grauman}. In \autoref{secternary} we prove the upper bound $d_3(24,8)\le 11$, for which~\cite{codetables} gives no reference, and discuss the entry $\mathrm{ub}_3(33,18)=9$, which we could not verify. In \autoref{secseven} we show $d_7(15,8)=6$, $d_7(16,10)=5$, $d_7(21,16)=4$, $d_8(16,9)=6$ and $d_9(18,12)=6$ by computer searches. The entry $[15,8]_7$ is the only entry of~\cite{codetables} with $n\le 15$ that is not exact.
 
 \begin{table}[ht]
 \centering
@@ -477,7 +477,7 @@ For $N\ge 0$ let $m(N)$ be the largest $m$ with $\sum_{i=0}^{m-1}\lceil 10/3^i\r
 For $p=11$ and $c=3$, the code $C$ is invariant under the simultaneous cyclic shift of three blocks of $11$ coordinates, which is excluded by the computer search in \autoref{remternary}. Let $p=5$ and $c=6$. If $\dim E=16$, then deleting the fixed points from the words of $E$ yields a $[30,16,\ge10]_3$ code, which does not exist by~\cite{codetables}. If $\dim E=12$, then $\dim F=6$. Since $F^*=0$ (as $f=3<10$), the map sending a word of $F$ to its values on the six cycles is an isomorphism onto $\FF_3^6$. Hence, $F$ contains a word that is nonzero on exactly one cycle. This word has weight at most $5+3=8$, a contradiction.
 \end{proof}
 
-\section{Entries over \texorpdfstring{$\FF_7$ and $\FF_8$}{F7 and F8}}\label{secseven}
+\section{Entries over \texorpdfstring{$\FF_7$, $\FF_8$ and $\FF_9$}{F7, F8 and F9}}\label{secseven}
 
 The entry $[15,8]_7$ is the only entry of~\cite{codetables} with $n\le 15$ that is not exact. Both~\cite{codetables} and~\cite{MinT} list $6\le d_7(15,8)\le 7$.
 
@@ -573,6 +573,19 @@ Shortening yields $d_8(n,n-7)\le 6$ for $n\ge 16$, and $d_8(n,n-7)\ge 6$ for $n\
 \end{proof}
 
 By \autoref{lemrules}, \autoref{propeight} improves $165$ entries of~\cite{codetables}, including the $27$ exact values $d_8(n,n-7)=6$ for $16\le n\le 34$ and $d_8(n,n-8)=7$ for $17\le n\le 24$. These $165$ entries are counted in \autoref{tabsummary}.
+
+A search with a prescribed automorphism also gives a new code over $\FF_9$. For $[18,12]_9$, both~\cite{codetables} and~\cite{MinT} list $5\le d_9(18,12)\le 6$.
+
+\begin{Prop}\label{propnine}
+There is an $[18,12,6]_9$ code. In particular, $d_9(18,12)=6$.
+\end{Prop}
+\begin{proof}
+Let $\FF_9=\FF_3(i)$ with $i^2=-1$, and let $C$ be the code with the parity check matrix
+\[{\setlength{\arraycolsep}{2pt}\scriptstyle\begin{pmatrix}1&1&0&0&0&0&1&1&0&0&1&1&1&1&1&1&1&0\\0&0&1&1&0&0&i&i&0&0&-1-i&-1-i&-1&-1&0&0&-1-i&1\\0&0&0&0&1&1&i&i&0&0&-i&-i&1&1&i&i&-1-i&i\\0&0&0&0&0&0&0&0&1&1&1+i&1+i&-1+i&-1+i&i&i&i&-1+i\\1&-1&0&0&1&-1&-1&1&i&-i&1+i&-1-i&-1&1&1+i&-1-i&0&0\\0&0&1&-1&1&-1&1&-1&1&-1&1&-1&1+i&-1-i&-1+i&1-i&0&0\end{pmatrix}}.\]
+The dual code has $A_w$ nonzero words of weight $w$, where $A_9=32$, $A_{10}=72$, $A_{11}=576$, $A_{12}=4728$, $A_{13}=20016$, $A_{14}=44568$, $A_{15}=94176$, $A_{16}=167400$, $A_{17}=133920$, $A_{18}=65952$ and $A_w=0$ otherwise. The MacWilliams identities show that $C$ has minimum distance $6$, with $13464$ words of weight $6$. The upper bound is in~\cite{codetables}.
+\end{proof}
+
+We found $C$ with a depth-first search for $18$ points of $\PG(5,9)$, any five of them linearly independent, that are invariant under $\diag(1,1,1,1,-1,-1)$. The columns of the parity check matrix above form eight orbits of length $2$ and two fixed points of this matrix.
 
 \section{Unjustified entries}\label{secunjust}
 

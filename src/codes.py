@@ -1,5 +1,7 @@
 """Codes found here (lower bounds better than codetables.de), stored with a parity check matrix in
-paper/search*/codes.json as {"q", "n", "k", "d", "parity_check": [rows as digit strings]} (q prime).
+paper/search*/codes.json as {"q", "n", "k", "d", "parity_check": [rows as digit strings]}.  For q = p^e with e > 1
+the digit a stands for the field element sum_i a_i x^i, where a = sum_i a_i p^i, in F_p[x]/(f) with f = x^2 + x + 1
+(q = 4), x^3 + x + 1 (q = 8) and x^2 + 1 (q = 9).
 
 check(c) verifies that the parity check matrix has rank n - k and that the code has minimum distance d: the weight
 distribution of the code is computed from that of the dual code (all q^(n-k) words) by the MacWilliams identities.
@@ -8,15 +10,37 @@ import glob, json
 from itertools import product
 from math import comb
 
-def rank(M, p):
+POLY = {4: (2, 2, [1, 1]), 8: (2, 3, [1, 1, 0]), 9: (3, 2, [1, 0])}
+
+def field(q):
+    """addition and multiplication tables of F_q"""
+    p, e, cs = POLY.get(q, (q, 1, []))
+    dig = lambda a: [(a // p ** i) % p for i in range(e)]
+    num = lambda d: sum(x % p * p ** i for i, x in enumerate(d))
+    def mul(a, b):
+        x, y, r = dig(a), dig(b), [0] * (2 * e - 1)
+        for i in range(e):
+            for j in range(e): r[i + j] = (r[i + j] + x[i] * y[j]) % p
+        for t in range(2 * e - 2, e - 1, -1):
+            c = r[t]; r[t] = 0
+            for i, ci in enumerate(cs): r[t - e + i] = (r[t - e + i] - c * ci) % p
+        return num(r[:e])
+    FA = [[num([(x + y) % p for x, y in zip(dig(a), dig(b))]) for b in range(q)] for a in range(q)]
+    FM = [[mul(a, b) for b in range(q)] for a in range(q)]
+    return FA, FM
+
+def rank(M, q):
+    FA, FM = field(q)
+    neg = [next(b for b in range(q) if FA[a][b] == 0) for a in range(q)]
+    inv = [0] + [next(b for b in range(1, q) if FM[a][b] == 1) for a in range(1, q)]
     M = [r[:] for r in M]; rk = 0
     for c in range(len(M[0])):
-        i0 = next((i for i in range(rk, len(M)) if M[i][c] % p), None)
+        i0 = next((i for i in range(rk, len(M)) if M[i][c]), None)
         if i0 is None: continue
-        M[rk], M[i0] = M[i0], M[rk]; iv = pow(M[rk][c], p - 2, p); M[rk] = [x * iv % p for x in M[rk]]
+        M[rk], M[i0] = M[i0], M[rk]; iv = inv[M[rk][c]]; M[rk] = [FM[x][iv] for x in M[rk]]
         for i in range(len(M)):
-            if i != rk and M[i][c] % p:
-                f = M[i][c]; M[i] = [(x - f * y) % p for x, y in zip(M[i], M[rk])]
+            if i != rk and M[i][c]:
+                f = M[i][c]; M[i] = [FA[x][neg[FM[f][y]]] for x, y in zip(M[i], M[rk])]
         rk += 1
     return rk
 
@@ -24,9 +48,16 @@ def weight_distribution(c):
     p, n = c['q'], c['n']
     H = [[int(x) for x in row] for row in c['parity_check']]
     assert all(len(row) == n for row in H) and len(H) == n - c['k'] and rank(H, p) == n - c['k']
+    FA, FM = field(p)
     B = [0] * (n + 1)
     for co in product(range(p), repeat=len(H)):
-        B[sum(1 for i in range(n) if sum(a * h[i] for a, h in zip(co, H)) % p)] += 1
+        w = 0
+        for i in range(n):
+            s = 0
+            for a, h in zip(co, H):
+                if a: s = FA[s][FM[a][h[i]]]
+            w += s != 0
+        B[w] += 1
     K = lambda j, w: sum((-1) ** i * (p - 1) ** (j - i) * comb(w, i) * comb(n - w, j - i) for i in range(j + 1))
     A = [sum(B[w] * K(j, w) for w in range(n + 1)) for j in range(n + 1)]
     assert all(a % p ** len(H) == 0 for a in A)
