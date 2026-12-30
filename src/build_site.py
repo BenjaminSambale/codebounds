@@ -52,6 +52,11 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-30', 'There is no \\([21,16,5]_7\\) code, and hence no \\([21,5,15]_7\\) code, by exhaustive computer searches, '
+     'one for each possible number 6, 7, 8 of columns of a parity check matrix in a hyperplane. Hence the '
+     '\\([20,15,5]_7\\) code below is optimal, \\(d_7(n,n-5) = 4\\) for \\(21 \\le n \\le 30\\) and \\(d_7(21,5) = 14\\). '
+     'This improves 70 entries of codetables.de for \\(q = 7\\), 15 of them in the range of these pages.',
+     f'{REPO}/tree/master/paper/search21'),
     ('2026-12-27', 'There is no \\([16,9,7]_8\\) code, by an exhaustive computer search as for \\([16,10,6]_7\\), with '
      'arithmetic in \\(\\mathbb{F}_8\\). Hence \\(d_8(n,n-7) = 6\\) for \\(16 \\le n \\le 57\\) and \\(d_8(n,n-8) = 7\\) '
      'for \\(17 \\le n \\le 24\\). This improves 165 entries of codetables.de for \\(q = 8\\), 43 of them in the range '
@@ -178,9 +183,9 @@ def ours(q, indep, nmax):
             sys.exit(f'paper/lp_dual uses ub_{q}({n},{k}) = {v}, but only {U[(n, k)]} is proved here')
     # the certificates in paper/lp_anchored (anchored linear programs) record the bounds they look up; these have
     # to be proved here without them
-    # the same for the exhaustive searches (paper/search*/result.json)
+    # the same for the exhaustive searches (paper/search*/result*.json)
     anch = []
-    for fn in sorted(glob.glob(f'paper/lp_anchored/anch_q{q}_*.json')) + sorted(glob.glob('paper/search*/result.json')):
+    for fn in sorted(glob.glob(f'paper/lp_anchored/anch_q{q}_*.json')) + sorted(glob.glob('paper/search*/result*.json')):
         c = json.load(open(fn))
         if c.get('q', q) != q: continue
         for m, j, v in c['table']:

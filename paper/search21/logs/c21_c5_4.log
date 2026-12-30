@@ -1,0 +1,7 @@
+80 planes of H with >= 2 points of A
+41 second-level classes, running 5..6
+ROOT 43 children, forced 0, running 4
+  progress depth 13 c0 4, nodes by depth 1 2 816 185163 3873390 6850122 415506 0 0 0 0 0 0 0, 300s
+  progress depth 13 c0 4, nodes by depth 1 5 2413 496340 7837081 13670778 558382 0 0 0 0 0 0 0, 600s
+class 5 (point 412): 1181 candidates, nodes by depth 1 13 5384 720351 8749096 14661055 559728 0 0 0 0 0 0 0, solutions 0, 660s
+DONE 5..6 solutions 0 660s
