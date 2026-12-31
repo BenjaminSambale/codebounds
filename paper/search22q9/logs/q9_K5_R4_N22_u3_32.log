@@ -1,0 +1,6 @@
+centralizer algebra dimension 9, 24 generators
+q = 9, K = 5, R = 4, N = 22: 7381 points, 2467 orbits (length 3), 2197 valid, 3 classes; caps 1:2
+  progress 380163 nodes, depth 18, 600s
+  progress 794872 nodes, depth 18, 1200s
+SOLUTION 00100 01100 12100 13110 11550 16770 13101 11555 16757 12461 01786 18756 17312 17405 15266 14723 18215 14628 01128 12178 00138 00010
+STOP

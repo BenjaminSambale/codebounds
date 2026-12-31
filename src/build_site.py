@@ -52,6 +52,10 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2026-12-31', 'There is a \\([22,17,5]_9\\) code, found by a search for 22 points of \\(\\mathrm{PG}(4,9)\\), any four of '
+     'them linearly independent, that are invariant under a unipotent matrix with Jordan blocks of sizes 3 and 2. Hence '
+     '\\(d_9(21,16) = d_9(22,17) = 5\\); codetables.de and MinT list the lower bound 4.',
+     f'{REPO}/tree/master/paper/search22q9'),
     ('2026-12-30', 'There is an \\([18,12,6]_9\\) code, found by a search for 18 points of \\(\\mathrm{PG}(5,9)\\), any five of '
      'them linearly independent, that are invariant under \\(\\mathrm{diag}(1,1,1,1,-1,-1)\\). Hence \\(d_9(18,12) = 6\\); '
      'codetables.de and MinT list the lower bound 5.',
