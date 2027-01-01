@@ -1,5 +1,7 @@
 """Codes found here (lower bounds better than codetables.de), stored with a parity check matrix in
-paper/search*/codes.json as {"q", "n", "k", "d", "parity_check": [rows as digit strings]}.  For q = p^e with e > 1
+paper/search*/codes.json as {"q", "n", "k", "d", "parity_check": [rows as digit strings]}, and codes from the
+literature in data/codes_literature.json in the same format with the reference key "ref" (data/references.tsv).
+For q = p^e with e > 1
 the digit a stands for the field element sum_i a_i x^i, where a = sum_i a_i p^i, in F_p[x]/(f) with f = x^2 + x + 1
 (q = 4), x^3 + x + 1 (q = 8) and x^2 + 1 (q = 9).
 
@@ -72,7 +74,7 @@ def check(c):
 
 def load(q=None):
     out = []
-    for fn in sorted(glob.glob('paper/search*/codes.json')):
+    for fn in sorted(glob.glob('paper/search*/codes.json')) + ['data/codes_literature.json']:
         for c in json.load(open(fn)):
             if q is None or c['q'] == q:
                 out.append(dict(c, file=fn))

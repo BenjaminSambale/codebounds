@@ -40,13 +40,14 @@ Upper bounds of [codetables.de](https://codetables.de) that are presumably wrong
 such a value, the web pages show the bound proved here and mark the entry.
 Every other upper bound of codetables.de in the range of the tables is reproduced.
 (Should an upper bound of codetables.de not be reproduced, the web pages show it and mark the entry.)
-The lower bounds are taken from codetables.de for the time being, except for the codes found here (`paper/search*/codes.json`, parity check matrices, checked by `python3 src/codes.py` via the MacWilliams identities), whose lower bounds are propagated by the same elementary constructions.
+The lower bounds are taken from codetables.de for the time being, except for the codes found here (`paper/search*/codes.json`) and the codes from the literature (`data/codes_literature.json`, at present the $[85,72,5]_2$ code of Grauman and Sobolev, arXiv:2612.18678), all stored with parity check matrices and checked by `python3 src/codes.py` via the MacWilliams identities, whose lower bounds are propagated by the same elementary constructions.
 
 ## Layout
 
 | path | content |
 |---|---|
 | `data/facts_literature.txt` | `N q n k d key`: there is no $[n,k,d]_q$ code, proved in the reference `key` |
+| `data/codes_literature.json` | codes from the literature that are better than codetables.de, with parity check matrix and the reference key `ref` |
 | `data/references.tsv` | the references |
 | `data/unproven_codetables.txt` | `q n k u`: the upper bound $d_q(n,k) \le u$ of codetables.de is presumably wrong |
 | `results/q*/bounds.txt` | upper bounds, lines `q n k u` |

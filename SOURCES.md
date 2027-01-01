@@ -46,6 +46,12 @@ Used in `data/facts_literature.txt`.
 * D. Thornburgh, A new upper bound for Sidon sets in F_2^{4k+3}, preprint, [arXiv:2609.27731v1](https://arxiv.org/abs/2609.27731v1) (nonexistence of [253,238,5]_2)
 * V. Grauman, Sidon sets in F_2^{11} and the nonexistence of a binary [48,37,5] code, preprint, [doi:10.5281/zenodo.25024283](https://doi.org/10.5281/zenodo.25024283) (nonexistence of [48,37,5]_2 and [85,73,5]_2)
 
+## Codes not contained in codetables.de
+
+Used in `data/codes_literature.json`.
+
+* V. Grauman, I. Sobolev, Binary distance-five codes via affine-fiber extensions of quadratic APN graphs, preprint, [arXiv:2612.18678v1](https://arxiv.org/abs/2612.18678v1) ([85,72,5]_2, parity check matrix from the ancillary file `certificates/85_72/parity_check_85_72_5_rows.txt`)
+
 ## Further results used
 
 * I. Bouyukliev, J. Simonis, Some new results for optimal ternary linear codes, IEEE Trans. Inform. Theory 48 (2002), 981-985, [doi:10.1109/18.992814](https://doi.org/10.1109/18.992814) (uniqueness of the [23,7,12]_3 code, used in `src/no_24_8_12_ternary.py`)
