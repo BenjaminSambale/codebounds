@@ -1,0 +1,44 @@
+centralizer algebra dimension 11, 24 generators
+q = 9, K = 5, R = 4, N = 23: 7381 points, 2521 orbits (length 3), 2278 valid, 3 classes; caps 1:3
+  progress 562135 nodes, depth 10, 600s
+  progress 1136383 nodes, depth 10, 1200s
+  progress 1710299 nodes, depth 10, 1800s
+  progress 2277461 nodes, depth 10, 2400s
+  progress 2852147 nodes, depth 10, 3000s
+  progress 3429850 nodes, depth 10, 3600s
+  progress 4007884 nodes, depth 10, 4200s
+  progress 4576173 nodes, depth 10, 4800s
+  progress 5150355 nodes, depth 10, 5400s
+  progress 5726457 nodes, depth 10, 6000s
+  progress 6340792 nodes, depth 10, 6600s
+  progress 6977732 nodes, depth 10, 7200s
+  progress 7617297 nodes, depth 10, 7800s
+  progress 8273870 nodes, depth 10, 8400s
+  progress 8938702 nodes, depth 10, 9000s
+  progress 9605940 nodes, depth 10, 9600s
+  progress 10290084 nodes, depth 10, 10200s
+  progress 10974102 nodes, depth 10, 10800s
+  progress 11677049 nodes, depth 10, 11400s
+  progress 12387484 nodes, depth 10, 12000s
+  progress 13113906 nodes, depth 10, 12600s
+  progress 13853778 nodes, depth 10, 13200s
+  progress 14607680 nodes, depth 10, 13800s
+  progress 15374904 nodes, depth 10, 14400s
+  progress 16165429 nodes, depth 10, 15000s
+  progress 16960449 nodes, depth 10, 15600s
+  progress 17798044 nodes, depth 10, 16200s
+  progress 18652815 nodes, depth 10, 16800s
+  progress 19527423 nodes, depth 10, 17400s
+  progress 20390830 nodes, depth 10, 18000s
+  progress 21287843 nodes, depth 10, 18600s
+  progress 22223974 nodes, depth 10, 19200s
+  progress 23201627 nodes, depth 10, 19800s
+  progress 24237666 nodes, depth 10, 20400s
+  progress 25354626 nodes, depth 10, 21000s
+  progress 26551443 nodes, depth 10, 21600s
+  progress 27872754 nodes, depth 10, 22200s
+  progress 29540487 nodes, depth 10, 22800s
+root 3 (size 3): nodes 30155635, solutions 0, 22943s
+root 2430 (size 1): nodes 1, solutions 0, 22943s
+root 2431 (size 1): nodes 1, solutions 0, 22943s
+DONE N 23 complete, solutions 0, nodes 30155637, 22943s

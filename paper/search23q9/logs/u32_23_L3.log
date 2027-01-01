@@ -1,0 +1,28 @@
+forward check lists: 52488 line points, 139968 plane points
+2187 valid non-fixed orbits, 107163 incompatible pairs, 33 cliques (largest 81)
+centralizer algebra dimension 9, 24 generators
+using 13 given symmetry matrices
+q = 9, K = 5, R = 4, N = 23, 1 generators: 7381 points, 2467 orbits, 2197 valid, 7 classes; lengths (all/valid) 1:10/10 3:2457/2187; fixed-point caps 2(10 pts)
+forced: 2 points
+level 0: 2187 candidates, 1 classes, 13 generators, 0 nodes, 0s
+  level 1: 1956 candidates, 18 classes, 30 generators, 0 nodes, 0s
+    r2 164 (size 3): 1701 candidates, 30 stabilizer elements, nodes 20725, estimated 0, 7s
+    r2 165 (size 3): 1701 candidates, 30 stabilizer elements, nodes 19606, estimated 0, 14s
+    r2 166 (size 3): 1701 candidates, 30 stabilizer elements, nodes 19603, estimated 0, 21s
+    r2 167 (size 3): 1701 candidates, 30 stabilizer elements, nodes 20803, estimated 0, 28s
+    r2 219 (size 3): 1701 candidates, 30 stabilizer elements, nodes 19596, estimated 0, 35s
+    r2 220 (size 3): 1701 candidates, 30 stabilizer elements, nodes 19612, estimated 0, 41s
+    r2 281 (size 3): 1063 candidates, 3 stabilizer elements, nodes 414536, estimated 0, 173s
+    r2 286 (size 3): 912 candidates, 3 stabilizer elements, nodes 253445, estimated 0, 253s
+    r2 289 (size 3): 876 candidates, 3 stabilizer elements, nodes 220312, estimated 0, 323s
+    r2 302 (size 3): 733 candidates, 3 stabilizer elements, nodes 108523, estimated 0, 357s
+    r2 303 (size 3): 686 candidates, 3 stabilizer elements, nodes 80724, estimated 0, 382s
+    r2 305 (size 3): 581 candidates, 3 stabilizer elements, nodes 37561, estimated 0, 394s
+    r2 312 (size 3): 445 candidates, 3 stabilizer elements, nodes 14774, estimated 0, 399s
+    r2 313 (size 3): 399 candidates, 3 stabilizer elements, nodes 8703, estimated 0, 402s
+    r2 315 (size 3): 307 candidates, 3 stabilizer elements, nodes 2481, estimated 0, 403s
+    r2 322 (size 3): 159 candidates, 3 stabilizer elements, nodes 248, estimated 0, 403s
+    r2 323 (size 3): 113 candidates, 3 stabilizer elements, nodes 0, estimated 0, 403s
+    r2 325 (size 3): 33 candidates, 3 stabilizer elements, nodes 0, estimated 0, 404s
+root 3 (size 3): nodes 1261252, estimated 0, solutions so far 0, 404s
+DONE N 23 complete, solutions 0, nodes 1261252, 404s

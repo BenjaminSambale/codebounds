@@ -1,0 +1,49 @@
+forward check lists: 29120 line points, 0 plane points
+3640 valid non-fixed orbits, 726180 incompatible pairs, 10 cliques (largest 364)
+centralizer algebra dimension 13, 24 generators
+using 12 given symmetry matrices
+q = 9, K = 5, R = 4, N = 23, 1 generators: 7381 points, 3741 orbits, 3741 valid, 7 classes; lengths (all/valid) 1:101/101 2:3640/3640; fixed-point caps 3(91 pts) 2(10 pts)
+forced: 3 points
+level 0: 2570 candidates, 2 classes, 12 generators, 0 nodes, 0s
+  level 1: 2277 candidates, 29 classes, 30 generators, 0 nodes, 0s
+  progress 2255609 nodes, depth 13, 600s
+    r2 378 (size 2): 1666 candidates, 30 stabilizer elements, nodes 2362785, estimated 0, 624s
+  progress 4552999 nodes, depth 15, 1200s
+    r2 379 (size 2): 1624 candidates, 30 stabilizer elements, nodes 2306370, estimated 0, 1226s
+    r2 380 (size 2): 1594 candidates, 30 stabilizer elements, nodes 2020891, estimated 0, 1753s
+  progress 6863301 nodes, depth 17, 1800s
+    r2 381 (size 2): 1558 candidates, 30 stabilizer elements, nodes 1886975, estimated 0, 2245s
+  progress 9155090 nodes, depth 15, 2400s
+    r2 382 (size 2): 1526 candidates, 30 stabilizer elements, nodes 1752171, estimated 0, 2700s
+  progress 11470624 nodes, depth 15, 3000s
+    r2 383 (size 2): 1494 candidates, 30 stabilizer elements, nodes 1500244, estimated 0, 3086s
+    r2 384 (size 2): 1464 candidates, 30 stabilizer elements, nodes 1524917, estimated 0, 3491s
+  progress 13708857 nodes, depth 17, 3600s
+    r2 389 (size 2): 1330 candidates, 30 stabilizer elements, nodes 2386570, estimated 0, 4123s
+  progress 16034344 nodes, depth 15, 4200s
+    r2 390 (size 2): 1254 candidates, 30 stabilizer elements, nodes 1829165, estimated 0, 4586s
+  progress 18401711 nodes, depth 15, 4800s
+    r2 391 (size 2): 1180 candidates, 30 stabilizer elements, nodes 1414633, estimated 0, 4939s
+    r2 400 (size 2): 1110 candidates, 30 stabilizer elements, nodes 1130188, estimated 0, 5218s
+  progress 20847367 nodes, depth 15, 5400s
+    r2 401 (size 2): 1036 candidates, 30 stabilizer elements, nodes 902704, estimated 0, 5438s
+    r2 403 (size 2): 964 candidates, 30 stabilizer elements, nodes 635987, estimated 0, 5590s
+    r2 404 (size 2): 852 candidates, 30 stabilizer elements, nodes 396860, estimated 0, 5683s
+    r2 410 (size 2): 818 candidates, 30 stabilizer elements, nodes 128693, estimated 0, 5712s
+    r2 411 (size 2): 778 candidates, 30 stabilizer elements, nodes 270086, estimated 0, 5773s
+    r2 413 (size 2): 696 candidates, 30 stabilizer elements, nodes 164145, estimated 0, 5809s
+    r2 414 (size 2): 630 candidates, 30 stabilizer elements, nodes 99417, estimated 0, 5830s
+    r2 421 (size 2): 544 candidates, 30 stabilizer elements, nodes 25661, estimated 0, 5835s
+    r2 423 (size 2): 516 candidates, 30 stabilizer elements, nodes 50524, estimated 0, 5845s
+    r2 424 (size 2): 444 candidates, 30 stabilizer elements, nodes 26883, estimated 0, 5850s
+    r2 443 (size 2): 328 candidates, 30 stabilizer elements, nodes 3465, estimated 0, 5851s
+    r2 444 (size 2): 322 candidates, 30 stabilizer elements, nodes 7001, estimated 0, 5852s
+    r2 454 (size 2): 224 candidates, 30 stabilizer elements, nodes 1005, estimated 0, 5852s
+    r2 2016 (size 2): 206 candidates, 30 stabilizer elements, nodes 501, estimated 0, 5852s
+    r2 2017 (size 2): 156 candidates, 30 stabilizer elements, nodes 194, estimated 0, 5852s
+    r2 2020 (size 2): 122 candidates, 30 stabilizer elements, nodes 137, estimated 0, 5852s
+    r2 2027 (size 2): 80 candidates, 30 stabilizer elements, nodes 90, estimated 0, 5852s
+    r2 3732 (size 1): 0 candidates, 30 stabilizer elements, nodes 0, estimated 0, 5852s
+root 13 (size 2): nodes 22828262, estimated 0, solutions so far 0, 5852s
+root 3731 (size 1): nodes 0, estimated 0, solutions so far 0, 5852s
+DONE N 23 complete, solutions 0, nodes 22828262, 5852s
