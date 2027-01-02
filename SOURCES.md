@@ -45,6 +45,7 @@ Used in `data/facts_literature.txt`.
 * S. Kurz, Optimal self-orthogonal binary linear codes, preprint, [arXiv:2610.39870v2](https://arxiv.org/abs/2610.39870v2) (nonexistence of [93,9,44]_2)
 * D. Thornburgh, A new upper bound for Sidon sets in F_2^{4k+3}, preprint, [arXiv:2609.27731v1](https://arxiv.org/abs/2609.27731v1) (nonexistence of [253,238,5]_2)
 * V. Grauman, Sidon sets in F_2^{11} and the nonexistence of a binary [48,37,5] code, preprint, [doi:10.5281/zenodo.25024283](https://doi.org/10.5281/zenodo.25024283) (nonexistence of [48,37,5]_2 and [85,73,5]_2)
+* V. Grauman, The maximum size of a Sidon set in F_2^{11}, preprint, [arXiv:2612.35052v1](https://arxiv.org/abs/2612.35052v1) (a Sidon set in F_2^{12} has at most 82 elements, Corollary 1.5, that is, nonexistence of [82,70,5]_2)
 
 ## Codes not contained in codetables.de
 

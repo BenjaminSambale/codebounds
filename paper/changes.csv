@@ -2251,6 +2251,10 @@ q,n,k,codetables_lb,codetables_ub,new_ub,closed,basis
 2,56,44,5,6,5,yes,needs 2026 preprints
 2,56,45,4,5,4,yes,needs 2026 preprints
 2,57,45,5,6,5,yes,needs 2026 preprints
+2,82,70,4,5,4,yes,needs 2026 preprints
+2,83,70,4,6,5,no,needs 2026 preprints
+2,83,71,4,5,4,yes,needs 2026 preprints
+2,84,71,4,6,5,no,needs 2026 preprints
 2,84,72,4,5,4,yes,needs 2026 preprints
 2,85,72,4,6,5,no,needs 2026 preprints
 2,85,73,4,5,4,yes,needs 2026 preprints

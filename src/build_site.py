@@ -52,6 +52,10 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2027-01-02', 'V. Grauman showed that a Sidon set in \\(\\mathbb{F}_2^{12}\\) has at most 82 elements, that is, there is no '
+     '\\([82,70,5]_2\\) code (<a href="https://arxiv.org/abs/2612.35052v1">preprint</a>). Hence \\(d_2(82,70) = d_2(83,71) = 4\\) '
+     'and, with the \\([85,72,5]_2\\) code of Grauman and Sobolev, \\(d_2(83,70) = d_2(84,71) = 5\\); codetables.de lists the '
+     'upper bounds 5 and 6.', ''),
     ('2027-01-01', 'V. Grauman and I. Sobolev constructed a \\([85,72,5]_2\\) code by extending the graph of a quadratic APN '
      'function (<a href="https://arxiv.org/abs/2612.18678v1">preprint</a>). Hence \\(d_2(85,72) = 5\\), '
      '\\(d_2(n,n-14) = 6\\) for \\(83 \\le n \\le 86\\) and \\(d_2(n,n-13) \\ge 5\\) for \\(82 \\le n \\le 84\\); '
