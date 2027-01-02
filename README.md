@@ -40,14 +40,14 @@ Upper bounds of [codetables.de](https://codetables.de) that are presumably wrong
 such a value, the web pages show the bound proved here and mark the entry.
 Every other upper bound of codetables.de in the range of the tables is reproduced.
 (Should an upper bound of codetables.de not be reproduced, the web pages show it and mark the entry.)
-The lower bounds are taken from codetables.de for the time being, except for the codes found here (`paper/search*/codes.json`) and the codes from the literature (`data/codes_literature.json`, at present the $[85,72,5]_2$ code of Grauman and Sobolev, arXiv:2612.18678), all stored with parity check matrices and checked by `python3 src/codes.py` via the MacWilliams identities, whose lower bounds are propagated by the same elementary constructions.
+The lower bounds are taken from codetables.de for the time being, except for the codes found here (`paper/search*/codes.json`) and the codes from the literature (`data/codes_literature.json`, at present binary codes from the preprints arXiv:2612.18678, arXiv:2612.07889, arXiv:2612.30175 and the report GSI-R-0017, see `SOURCES.md`), whose lower bounds are propagated by the same elementary constructions. `python3 src/codes.py` checks all of them: codes stored with a parity check matrix via the MacWilliams identities, codes stored with a generator matrix by the Brouwer-Zimmermann program `src/mindist.c` (compile with `gcc -O3 -march=native -fopenmp -o src/mindist src/mindist.c`).
 
 ## Layout
 
 | path | content |
 |---|---|
 | `data/facts_literature.txt` | `N q n k d key`: there is no $[n,k,d]_q$ code, proved in the reference `key` |
-| `data/codes_literature.json` | codes from the literature that are better than codetables.de, with parity check matrix and the reference key `ref` |
+| `data/codes_literature.json` | codes from the literature that are better than codetables.de, with parity check matrix or generator matrix, the reference key `ref` and the origin of the matrix `source` |
 | `data/references.tsv` | the references |
 | `data/unproven_codetables.txt` | `q n k u`: the upper bound $d_q(n,k) \le u$ of codetables.de is presumably wrong |
 | `results/q*/bounds.txt` | upper bounds, lines `q n k u` |
@@ -67,6 +67,7 @@ The scripts need Python 3 and, for the linear programs, the exact LP solver [SoP
 python3 src/fetch_codetables.py        # codetables.de -> cache/codetables/
 python3 src/fetch_maruta.py            # Maruta's tables -> cache/facts_maruta.txt
 python3 src/verify_all.py 2 results/q2 128    # likewise for q = 3, 4 (n <= 64) and q = 5, 7, 8, 9 (n <= 32)
+gcc -O3 -march=native -fopenmp -o src/mindist src/mindist.c    # checks the codes given by generator matrices
 python3 src/build_site.py results
 ```
 

@@ -1,3 +1,4 @@
 # downloaded tables and everything derived from them
 cache/
 __pycache__/
+src/mindist

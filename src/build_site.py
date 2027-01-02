@@ -52,6 +52,13 @@ REFS = load_refs()
 
 # News on the overview page, newest first: (date, HTML with KaTeX, link to the certificates or '')
 NEWS = [
+    ('2027-01-02', 'The tables now contain binary codes from three further recent sources: the \\([109,46,22]_2\\) and '
+     '\\([115,39,27]_2\\) codes of S. Duplichan (<a href="https://arxiv.org/abs/2612.07889v2">preprint</a>), the '
+     '\\([111,37,27]_2\\) code of K. Kumar (<a href="https://generalised.si/research/candidate-binary-codes">report</a>) and '
+     '11 codes with \\(72 \\le n \\le 81\\) of Z. Zhang et al. (<a href="https://arxiv.org/abs/2612.30175v1">preprint</a>). '
+     'Their minimum distances are checked here by a Brouwer-Zimmermann program. Together they improve 26 further lower bounds '
+     'for \\(q = 2\\). The generator matrices of the other codes of Zhang et al. are not published.',
+     f'{REPO}/blob/master/data/codes_literature.json'),
     ('2027-01-02', 'V. Grauman showed that a Sidon set in \\(\\mathbb{F}_2^{12}\\) has at most 82 elements, that is, there is no '
      '\\([82,70,5]_2\\) code (<a href="https://arxiv.org/abs/2612.35052v1">preprint</a>). Hence \\(d_2(82,70) = d_2(83,71) = 4\\) '
      'and, with the \\([85,72,5]_2\\) code of Grauman and Sobolev, \\(d_2(83,70) = d_2(84,71) = 5\\); codetables.de lists the '
@@ -231,6 +238,7 @@ def ours(q, indep, nmax):
     for c in codes.load(q):
         codes.check(c)
         efacts.append(('E', c['n'], c['k'], c['d'], 'REF:' + c['ref'] if 'ref' in c else 'CODE:' + c['file'].split('/')[1]))
+        MATRIX[(q, c['n'], c['k'])] = 'generator matrix' if 'generator' in c else 'parity check matrix'
     L, _, _, why_l = closure(q, {x: v[0] for x, v in ct.items()}, U, efacts)
     bad = sorted(x for x in U if L[x] > U[x])
     if bad: sys.exit(f'q = {q}: lower bound above the upper bound at {bad[:5]}')
@@ -242,6 +250,7 @@ LRULE = {'zero': 'append a zero coordinate to the \\([{m},{j}]\\) code', 'subcod
 
 def authors(key):
     a = REFS[key]['authors'].split(', ')
+    if len(a) > 3: return a[0] + ' et al.'
     return a[0] if len(a) == 1 else ', '.join(a[:-1]) + ' and ' + a[-1]
 
 def lroot(why_l, x):
@@ -250,13 +259,15 @@ def lroot(why_l, x):
     while x in why_l and why_l[x][0] != 'fact': x = why_l[x][2]
     return x if x in why_l else None
 
+MATRIX = {}
+
 def lreason(q, n, k, L, why_l):
     """HTML text saying where a lower bound better than codetables.de comes from."""
     rule, src, par = why_l[(n, k)]
     if rule == 'fact':
         if src.startswith('REF:'):
             return (f'the \\([{n},{k},{L[(n, k)]}]_{q}\\) code of {authors(src[4:])} {cite(src[4:])}, '
-                    f'<a href="{REPO}/blob/master/data/codes_literature.json">parity check matrix</a>')
+                    f'<a href="{REPO}/blob/master/data/codes_literature.json">{MATRIX[(q, n, k)]}</a>')
         return (f'a \\([{n},{k},{L[(n, k)]}]_{q}\\) code found by a computer search, '
                 f'<a href="{REPO}/blob/master/paper/{src[5:]}/codes.json">parity check matrix</a>')
     return LRULE[rule].format(m=par[0], j=par[1])
@@ -388,10 +399,14 @@ def build(indep):
             by = ['codes found here'] if any(why_l[x][1].startswith('CODE:') for x in lroots) else []
             for rk in sorted({why_l[x][1][4:] for x in lroots if why_l[x][1].startswith('REF:')}, key=lambda r: REFS[r]['num']):
                 xs = sorted(x for x in lroots if why_l[x][1] == 'REF:' + rk)
-                by.append('the ' + ', '.join(f'\\([{m},{j},{L[(m, j)]}]_{q}\\)' for m, j in xs)
-                          + f' code{"s" if len(xs) > 1 else ""} of {authors(rk)} {cite(rk)}')
+                if len(xs) <= 2:
+                    by.append('the ' + ' and '.join(f'\\([{m},{j},{L[(m, j)]}]_{q}\\)' for m, j in xs)
+                              + f' code{"s" if len(xs) > 1 else ""} of {authors(rk)} {cite(rk)}')
+                else:
+                    by.append(f'{len(xs)} codes of {authors(rk)} {cite(rk)}')
+            by = by[0] if len(by) == 1 else ', '.join(by[:-1]) + ' and ' + by[-1]
             notes.append(f'For \\(q = {q}\\), the lower bound is better than on codetables.de in {stat["lbetter"]} {"entry" if stat["lbetter"] == 1 else "entries"}, '
-                         f'by {" and ".join(by)}.')
+                         f'by {by}.')
         if stat['weaker']:
             notes.append(f'For \\(q = {q}\\), the upper bound of codetables.de is not yet reproduced in {stat["weaker"]} entries; '
                          'the table shows the bound of codetables.de there.')

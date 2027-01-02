@@ -1,14 +1,18 @@
 """Codes found here (lower bounds better than codetables.de), stored with a parity check matrix in
 paper/search*/codes.json as {"q", "n", "k", "d", "parity_check": [rows as digit strings]}, and codes from the
-literature in data/codes_literature.json in the same format with the reference key "ref" (data/references.tsv).
-For q = p^e with e > 1
+literature in data/codes_literature.json in the same format with the reference key "ref" (data/references.tsv) and
+the origin of the matrix "source". A binary code with large redundancy is stored by a generator matrix instead
+("generator": [k rows as digit strings]). For q = p^e with e > 1
 the digit a stands for the field element sum_i a_i x^i, where a = sum_i a_i p^i, in F_p[x]/(f) with f = x^2 + x + 1
 (q = 4), x^3 + x + 1 (q = 8) and x^2 + 1 (q = 9).
 
 check(c) verifies that the parity check matrix has rank n - k and that the code has minimum distance d: the weight
 distribution of the code is computed from that of the dual code (all q^(n-k) words) by the MacWilliams identities.
+For a generator matrix, the Brouwer-Zimmermann program src/mindist.c checks that the k rows are linearly independent,
+that no nonzero codeword has weight < d and that a codeword of weight d occurs; it has to be compiled first:
+gcc -O3 -march=native -fopenmp -o src/mindist src/mindist.c
 Usage: python3 src/codes.py   checks all stored codes."""
-import glob, json
+import glob, json, os, re, subprocess, tempfile
 from itertools import product
 from math import comb
 
@@ -65,7 +69,25 @@ def weight_distribution(c):
     assert all(a % p ** len(H) == 0 for a in A)
     return [a // p ** len(H) for a in A]
 
+MINDIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mindist')
+
+def check_generator(c):
+    if c['q'] != 2 or len(c['generator']) != c['k'] or any(len(r) != c['n'] for r in c['generator']):
+        raise SystemExit(f'code [{c["n"]},{c["k"]},{c["d"]}]_{c["q"]}: malformed generator matrix')
+    with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as fh:
+        fh.write('\n'.join(c['generator']) + '\n')
+    try:
+        out = subprocess.run([MINDIST, fh.name, str(c['d'])], capture_output=True, text=True)
+    finally:
+        os.unlink(fh.name)
+    m = re.search(r'RESULT: minimum distance >= (\d+) \(lightest word found: (\d+)\)', out.stdout)
+    if out.returncode != 0 or not m or int(m.group(1)) != c['d'] or int(m.group(2)) != c['d']:
+        raise SystemExit(f'code [{c["n"]},{c["k"]},{c["d"]}]_{c["q"]}: src/mindist says {(out.stdout + out.stderr).strip()[-300:]}')
+
 def check(c):
+    """returns the weight distribution (parity check matrix) or None (generator matrix)"""
+    if 'generator' in c:
+        return check_generator(c)
     A = weight_distribution(c)
     d = next(w for w in range(1, c['n'] + 1) if A[w])
     if d != c['d']:
@@ -83,4 +105,5 @@ def load(q=None):
 if __name__ == '__main__':
     for c in load():
         A = check(c)
-        print(f'[{c["n"]},{c["k"]},{c["d"]}]_{c["q"]} ({c["file"]}): A_{c["d"]} = {A[c["d"]]}')
+        what = 'minimum distance checked by src/mindist' if A is None else f'A_{c["d"]} = {A[c["d"]]}'
+        print(f'[{c["n"]},{c["k"]},{c["d"]}]_{c["q"]} ({c["file"]}): {what}')

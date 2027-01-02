@@ -49,9 +49,12 @@ Used in `data/facts_literature.txt`.
 
 ## Codes not contained in codetables.de
 
-Used in `data/codes_literature.json`.
+Used in `data/codes_literature.json`; the minimum distances of the codes given by generator matrices are checked by `src/mindist.c`.
 
 * V. Grauman, I. Sobolev, Binary distance-five codes via affine-fiber extensions of quadratic APN graphs, preprint, [arXiv:2612.18678v1](https://arxiv.org/abs/2612.18678v1) ([85,72,5]_2, parity check matrix from the ancillary file `certificates/85_72/parity_check_85_72_5_rows.txt`)
+* S. Duplichan, A database of binary cyclic codes of length up to 256, and 778 improved binary linear codes, preprint, [arXiv:2612.07889v2](https://arxiv.org/abs/2612.07889v2), data [doi:10.5281/zenodo.25472920](https://doi.org/10.5281/zenodo.25472920) ([109,46,22]_2 and [115,39,27]_2 by Construction Y1 from cyclic codes of length 127, generator matrices rebuilt from `construct.g`, results R849 and R847; his other codes with n <= 128 are derived from these two)
+* Z. Zhang et al., Improved lower bounds on binary linear codes via graded Construction X, parity extensions, and shared-check puncturing, preprint, [arXiv:2612.30175v1](https://arxiv.org/abs/2612.30175v1) (102 improved entries with n <= 128; the generator matrices are not published; 11 codes with 72 <= n <= 81 from the project page [MathRSI ECC intervals](https://lisresearchgroup.github.io/math-rsi/ecc-intervals.html), which the preprint contains, in two cases with a larger distance)
+* K. Kumar, Candidate binary linear codes, Generalised Superintelligence, report GSI-R-0017, [web page](https://generalised.si/research/candidate-binary-codes) ([111,37,27]_2, generator matrix `cert_111_37_u10.json`)
 
 ## Further results used
 
